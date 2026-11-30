@@ -21,6 +21,8 @@ import { toast } from "sonner";
 type MoneyWithdrawalCardProps = {
   walletId?: string | null;
   currency?: string | null;
+  /** Caisse d'agence : permet de demander l'accord de l'organisation au-delà du plafond. */
+  agencyId?: string | null;
   onDone?: () => void;
 };
 
@@ -89,6 +91,7 @@ function errorMessage(error: unknown, fallback: string) {
 export function MoneyWithdrawalCard({
   walletId,
   currency,
+  agencyId,
   onDone,
 }: MoneyWithdrawalCardProps) {
   const { t } = useLocale();
@@ -158,6 +161,7 @@ export function MoneyWithdrawalCard({
           <VerifiedWithdrawalForm
             walletId={walletId}
             currency={currency}
+            agencyId={agencyId}
             verified={(numbers ?? []).filter((n) => n.status === "VERIFIED")}
             onDone={onDone}
           />
@@ -385,11 +389,13 @@ function PayoutNumbersSection({
 function VerifiedWithdrawalForm({
   walletId,
   currency,
+  agencyId,
   verified,
   onDone,
 }: {
   walletId?: string | null;
   currency?: string | null;
+  agencyId?: string | null;
   verified: PayoutNumber[];
   onDone?: () => void;
 }) {
@@ -399,6 +405,7 @@ function VerifiedWithdrawalForm({
   const [challenge, setChallenge] = useState<ChallengeResponse | null>(null);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
+  const [approvalNeeded, setApprovalNeeded] = useState(false);
 
   // Le numéro choisi doit rester un numéro vérifié (il peut avoir été retiré entre-temps).
   const selected = verified.find((n) => n.id === numberId) ?? verified[0];
@@ -425,7 +432,34 @@ function VerifiedWithdrawalForm({
       setChallenge(result);
       toast.success(t.walletOps.codeSent);
     } catch (error) {
+      if (
+        agencyId &&
+        error instanceof BffError &&
+        error.errorCode === "AGENCY_WITHDRAWAL_APPROVAL_REQUIRED"
+      ) {
+        setApprovalNeeded(true);
+        return;
+      }
       toast.error(errorMessage(error, t.walletOps.sendCodeError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function askApproval() {
+    if (!agencyId || !selected) return;
+    setBusy(true);
+    try {
+      await bffPost(
+        `/api/payments/agencies/${encodeURIComponent(agencyId)}/withdrawal-requests`,
+        { amount: Number(amount), payoutNumberId: selected.id },
+      );
+      toast.success(t.agencies.approvalSent);
+      setApprovalNeeded(false);
+      setAmount("");
+      onDone?.();
+    } catch (error) {
+      toast.error(errorMessage(error, t.agencies.approvalError));
     } finally {
       setBusy(false);
     }
@@ -465,7 +499,10 @@ function VerifiedWithdrawalForm({
           id="withdraw-number"
           value={selected?.id ?? ""}
           disabled={Boolean(challenge) || busy}
-          onChange={(event) => setNumberId(event.target.value)}
+          onChange={(event) => {
+            setNumberId(event.target.value);
+            setApprovalNeeded(false);
+          }}
           className={SELECT_CLASS}
         >
           {verified.map((n) => (
@@ -484,11 +521,23 @@ function VerifiedWithdrawalForm({
           min="1"
           value={amount}
           disabled={Boolean(challenge) || busy}
-          onChange={(event) => setAmount(event.target.value)}
+          onChange={(event) => {
+            setAmount(event.target.value);
+            setApprovalNeeded(false);
+          }}
         />
       </div>
 
-      {challenge ? (
+      {approvalNeeded ? (
+        <div className="yypay:space-y-3 yypay:rounded-lg yypay:border yypay:border-border yypay:bg-muted/40 yypay:p-3">
+          <p role="status" className="yypay:text-sm yypay:text-foreground">
+            {t.agencies.approvalNeeded}
+          </p>
+          <Button onClick={askApproval} disabled={busy}>
+            {t.agencies.askApproval}
+          </Button>
+        </div>
+      ) : challenge ? (
         <CodeConfirmation
           code={code}
           busy={busy}
