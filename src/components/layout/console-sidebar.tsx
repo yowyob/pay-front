@@ -9,6 +9,7 @@ import {
   Wallet,
   Receipt,
   Server,
+  Store,
   Tag,
 } from "lucide-react";
 import Link from "next/link";
@@ -28,6 +29,9 @@ export function ConsoleSidebar({ onNavigate, className }: ConsoleSidebarProps) {
     { href: "/console", label: t.sidebar.overview, icon: LayoutDashboard },
     { href: "/console/wallet", label: "Wallet", icon: Wallet },
     { href: "/console/transactions", label: t.sidebar.transactions, icon: Receipt },
+    ...(sessionContext?.organizationId
+      ? [{ href: "/console/agencies", label: t.sidebar.agencies, icon: Store }]
+      : []),
     { href: "/console/plans", label: t.sidebar.plans, icon: Tag },
   ];
 

@@ -11,12 +11,30 @@ export async function postIwmJson(
   path: string,
   body: unknown,
 ): Promise<{ data: unknown; response: Response }> {
+  return sendIwmJson("POST", request, path, body);
+}
+
+/** PUT vers le kernel pour une route absente des types générés (même en-têtes que {@link postIwmJson}). */
+export async function putIwmJson(
+  request: Request,
+  path: string,
+  body: unknown,
+): Promise<{ data: unknown; response: Response }> {
+  return sendIwmJson("PUT", request, path, body);
+}
+
+async function sendIwmJson(
+  method: "POST" | "PUT",
+  request: Request,
+  path: string,
+  body: unknown,
+): Promise<{ data: unknown; response: Response }> {
   const { baseUrl } = getIwmEnv();
   const headers = new Headers(buildIwmRequestHeaders(request));
   headers.set("content-type", "application/json");
 
   const response = await fetch(`${baseUrl}${path}`, {
-    method: "POST",
+    method,
     headers,
     body: JSON.stringify(body ?? {}),
   });

@@ -217,6 +217,7 @@ function ConsoleChrome({ children }: { children: ReactNode }) {
   const pageTitles: Record<string, string> = {
     "/console": t.sidebar.overview,
     "/console/transactions": t.sidebar.transactions,
+    "/console/agencies": t.sidebar.agencies,
     "/console/plans": t.sidebar.plans,
   };
   const title = pageTitles[pathname] ?? "Console";
