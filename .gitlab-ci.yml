@@ -1,0 +1,12 @@
+include:
+  - project: 'stsafack/yowyob-deploy-agent'
+    ref: main
+    file: '/ci/modele-service.yml'
+
+variables:
+  SERVICE: pay
+  DOSSIER_DEV: /home/gi/pay
+  CONTENEUR: yy-pay
+  SERVICE_COMPOSE: yy-pay
+  SONDE_DEV: https://pay-dev.yowyob.com/
+  VARIABLE_IMAGE: APP_IMAGE

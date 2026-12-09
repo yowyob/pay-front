@@ -1,43 +1,53 @@
+# Toutes les adresses se derivent de DOMAINE : une seule variable a poser dans
+# le .env du serveur, et aucune adresse de production codee en dur. Elles
+# l'etaient, ce qui envoyait les retours de paiement d'un deploiement de
+# developpement vers la production.
+#
+# BASE_PATH ne sert que si l'interface est servie sous un chemin. Il doit alors
+# valoir la MEME chose qu'au build (--build-arg BASE_PATH), Next figeant le
+# prefixe dans le paquet.
 services:
   yy-pay:
     image: "${APP_IMAGE:?APP_IMAGE requis}"
     container_name: yy-pay
-    pull_policy: always
+    pull_policy: never
     restart: unless-stopped
     environment:
       NODE_ENV: "production"
       PORT: "3000"
       HOSTNAME: "0.0.0.0"
-      IWM_API_BASE_URL: "https://kernel-core.yowyob.com/kernel-api"
-      IWM_CLIENT_ID: "yy-pay"
-      IWM_API_KEY: "${IWM_API_KEY:?}"
-      PAYMENT_PAYER_REFERENCE: "+237611223344"
+      IWM_API_BASE_URL: "${IWM_API_BASE_URL:?IWM_API_BASE_URL requis}"
+      IWM_CLIENT_ID: "${IWM_CLIENT_ID:-yy-pay}"
+      IWM_API_KEY: "${IWM_API_KEY:?IWM_API_KEY requis}"
+      PAYMENT_PAYER_REFERENCE: "${PAYMENT_PAYER_REFERENCE:-+237611223344}"
       COOKIE_ACCESS_TOKEN: "yy_pay_access_token"
       COOKIE_REFRESH_TOKEN: "yy_pay_refresh_token"
       COOKIE_ORGANIZATION_ID: "yy_pay_organization_id"
       COOKIE_WALLET_ID: "yy_pay_wallet_id"
       COOKIE_ACTOR_ID: "yy_pay_actor_id"
       COOKIE_TENANT_ID: "yy_pay_tenant_id"
-      PAYMENT_CALLBACK_URL: "https://kernel-core.yowyob.com/pay/console?payment=success"
-      PAYMENT_FAILURE_CALLBACK_URL: "https://kernel-core.yowyob.com/pay/console?payment=failure"
-      PAYMENT_DIRECT_SUCCESS_CALLBACK_URL: "https://kernel-core.yowyob.com/pay/direct-payment/return?payment=success"
-      PAYMENT_DIRECT_FAILURE_CALLBACK_URL: "https://kernel-core.yowyob.com/pay/direct-payment/return?payment=failure"
-      APP_BASE_URL: "https://kernel-core.yowyob.com/pay"
+      APP_BASE_URL: "https://${DOMAINE:?DOMAINE requis}${BASE_PATH:-}"
+      PAYMENT_CALLBACK_URL: "https://${DOMAINE}${BASE_PATH:-}/console?payment=success"
+      PAYMENT_FAILURE_CALLBACK_URL: "https://${DOMAINE}${BASE_PATH:-}/console?payment=failure"
+      PAYMENT_DIRECT_SUCCESS_CALLBACK_URL: "https://${DOMAINE}${BASE_PATH:-}/direct-payment/return?payment=success"
+      PAYMENT_DIRECT_FAILURE_CALLBACK_URL: "https://${DOMAINE}${BASE_PATH:-}/direct-payment/return?payment=failure"
     healthcheck:
-      test: ["CMD-SHELL","wget -qO- http://127.0.0.1:3000/pay >/dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL","wget -qO- http://127.0.0.1:3000${BASE_PATH:-}/ >/dev/null 2>&1 || exit 1"]
       interval: 20s
       timeout: 10s
       retries: 15
       start_period: 45s
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.yy-pay.rule=Host(`kernel-core.yowyob.com`) && PathPrefix(`/pay`)"
+      - "traefik.http.routers.yy-pay.rule=Host(`${DOMAINE:?DOMAINE requis}`)"
       - "traefik.http.routers.yy-pay.entrypoints=websecure"
       - "traefik.http.routers.yy-pay.priority=200"
       - "traefik.http.routers.yy-pay.tls=true"
       - "traefik.http.routers.yy-pay.tls.certresolver=letsencrypt"
       - "traefik.http.services.yy-pay.loadbalancer.server.port=3000"
-      - "traefik.docker.network=yowyob"
-    networks: [yowyob]
+      - "traefik.docker.network=${RESEAU_PARTAGE:-yowyob}"
+    networks: [partage]
 networks:
-  yowyob: { external: true, name: yowyob }
+  partage:
+    external: true
+    name: "${RESEAU_PARTAGE:-yowyob}"

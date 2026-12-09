@@ -1,6 +1,10 @@
 FROM node:20-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+# Chemin de base servi, fige dans le paquet par Next. Vide = la racine du
+# domaine, ce qui est le cas normal depuis le passage a un domaine dedie.
+ARG BASE_PATH=""
+ENV BASE_PATH=$BASE_PATH
 COPY package.json package-lock.json* ./
 RUN npm install --no-audit --no-fund --legacy-peer-deps
 COPY . .
