@@ -667,6 +667,18 @@ const fr = {
     returnNow: "Revenir à la plateforme",
     error: "Paiement impossible pour le moment",
     invalidCode: "Code invalide ou expiré. Demandez un nouveau code.",
+    // Souscription à des services Yowyob : personne ne vend, le portefeuille est simplement débité.
+    subscription: {
+      title: "Confirmer la souscription",
+      forOrganization: "Pour l'organisation",
+      period: { MONTHLY: "un mois", YEARLY: "un an" },
+      pay: "Souscrire",
+      walletOnly: "Une souscription se paie avec votre portefeuille Yowyob.",
+      signIn: "Se connecter pour souscrire",
+      paidTitle: "Souscription validée",
+      paidBody: (organization: string) =>
+        `Le montant a été débité du portefeuille et les services sont actifs pour ${organization}.`,
+    },
     // Règlement par mobile money : l'acheteur n'a PAS de compte Yowyob, donc ni portefeuille, ni
     // code de validation. Il paie depuis son téléphone, chez le prestataire.
     mobileMoney: {
