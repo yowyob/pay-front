@@ -34,6 +34,12 @@ type CheckoutView = {
   reference?: string | null;
   returnUrl?: string | null;
   expiresAt: string;
+  /** Présent pour une souscription à des services Yowyob : pas de vendeur, portefeuille seulement. */
+  subscription?: {
+    organizationName: string;
+    services: string[];
+    billingPeriod: "MONTHLY" | "YEARLY";
+  } | null;
 };
 
 type WalletOption = { id: string; label: string; balance: number; kind: "personal" | "org" };
@@ -235,6 +241,7 @@ export default function CheckoutPage() {
     }
   }
 
+  const subscription = view?.subscription ?? null;
   const selected = wallets.find((wallet) => wallet.id === walletId);
   const insufficient = Boolean(view && selected && selected.balance < view.amount);
 
@@ -268,14 +275,16 @@ export default function CheckoutPage() {
             )}
             <CardTitle role="status">
               {view.status === "PAID"
-                ? t.checkout.paidTitle
+                ? subscription ? t.checkout.subscription.paidTitle : t.checkout.paidTitle
                 : view.status === "CANCELLED"
                   ? t.checkout.cancelledTitle
                   : t.checkout.expiredTitle}
             </CardTitle>
             <CardDescription>
               {view.status === "PAID"
-                ? t.checkout.paidBody
+                ? subscription
+                  ? t.checkout.subscription.paidBody(subscription.organizationName)
+                  : t.checkout.paidBody
                 : view.status === "CANCELLED"
                   ? t.checkout.cancelledBody
                   : t.checkout.expiredBody}
@@ -291,13 +300,16 @@ export default function CheckoutPage() {
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle className="yypay:text-xl">{t.checkout.title}</CardTitle>
+            <CardTitle className="yypay:text-xl">
+              {subscription ? t.checkout.subscription.title : t.checkout.title}
+            </CardTitle>
             <CardDescription>
-              {t.checkout.seller} :{" "}
+              {subscription ? t.checkout.subscription.forOrganization : t.checkout.seller} :{" "}
               <span className="yypay:font-medium yypay:text-foreground">
-                {view.merchantName}
-                {view.merchantAgencyName ? ` — ${view.merchantAgencyName}` : ""}
+                {subscription ? subscription.organizationName : view.merchantName}
+                {!subscription && view.merchantAgencyName ? ` — ${view.merchantAgencyName}` : ""}
               </span>
+              {subscription ? ` · ${t.checkout.subscription.period[subscription.billingPeriod]}` : ""}
             </CardDescription>
           </CardHeader>
           <CardContent className="yypay:space-y-5">
@@ -414,7 +426,7 @@ export default function CheckoutPage() {
                 <div className="yypay:flex yypay:gap-2">
                   <Button className="yypay:flex-1" onClick={handleBuy} disabled={busy || insufficient || !walletId}>
                     {busy && <Loader2 className="yypay:h-4 yypay:w-4 yypay:animate-spin" aria-hidden="true" />}
-                    {t.checkout.buy} · {formatAmount(view.amount, view.currency)}
+                    {subscription ? t.checkout.subscription.pay : t.checkout.buy} · {formatAmount(view.amount, view.currency)}
                   </Button>
                   {/* Annuler engage l'achat de la plateforme : réservé à l'acheteur identifié.
                       Un visiteur anonyme qui renonce ferme la page, et l'achat expire seul. */}
@@ -426,8 +438,9 @@ export default function CheckoutPage() {
                 ) : null}
 
                 {/* Mobile money : ouvert aux deux acheteurs. Celui qui a un compte peut préférer
-                    payer par téléphone plutôt que de recharger son portefeuille. */}
-                {connected === null ? null : (
+                    payer par téléphone plutôt que de recharger son portefeuille. Une souscription
+                    n'a pas de vendeur à créditer : elle se paie par portefeuille seulement. */}
+                {connected === null || subscription ? null : (
                   <MobileMoneyPanel
                     sessionId={view.id}
                     amount={view.amount}
@@ -437,7 +450,20 @@ export default function CheckoutPage() {
                   />
                 )}
 
-                {connected === false ? (
+                {connected === false && subscription ? (
+                  <div className="yypay:space-y-3">
+                    <p className="yypay:text-sm yypay:text-muted-foreground">
+                      {t.checkout.subscription.walletOnly}
+                    </p>
+                    <Button asChild className="yypay:w-full">
+                      <a href={withBasePath(`/login?returnTo=${encodeURIComponent(`/checkout/${view.id}`)}`)}>
+                        {t.checkout.subscription.signIn}
+                      </a>
+                    </Button>
+                  </div>
+                ) : null}
+
+                {connected === false && !subscription ? (
                   <p className="yypay:text-center yypay:text-xs yypay:text-muted-foreground">
                     {t.checkout.mobileMoney.walletQuestion}{" "}
                     <a

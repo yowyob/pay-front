@@ -81,6 +81,29 @@ Réponse `201` :
 }
 ```
 
+### Faire souscrire un service Yowyob
+
+Les services Yowyob n'ont pas de vendeur. À la place de `merchantOrganizationId` et `items`, envoyez
+`subscription` ; `reference`, `returnUrl`, `webhookUrl` et toute la suite de ce guide restent valables.
+
+```json
+{
+  "subscription": {
+    "organizationId": "11111111-1111-1111-1111-111111111111",
+    "services": ["HRM", "PAYROLL"],
+    "billingPeriod": "MONTHLY"
+  },
+  "reference": "SOUSCRIPTION-42",
+  "returnUrl": "https://app.exemple.com/abonnement"
+}
+```
+
+- `organizationId` est l'organisation qui reçoit les services. `billingPeriod` vaut `MONTHLY` ou `YEARLY`.
+- N'envoyez pas de montant : le noyau fixe le prix.
+- Le client paie avec un portefeuille (le sien ou celui de son organisation), pas par mobile money direct.
+- Au paiement, le portefeuille est débité et les services sont activés ensemble. Vous n'avez rien à
+  activer : relisez la session, `PAID` veut dire que la souscription est en place.
+
 ## 2. Ouvrir la caisse
 
 En popup :

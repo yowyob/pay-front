@@ -669,6 +669,18 @@ const en: Messages = {
     returnNow: "Return to the platform",
     error: "Payment unavailable right now",
     invalidCode: "Invalid or expired code. Request a new one.",
+    // Subscription to Yowyob services: nobody sells, the wallet is simply debited.
+    subscription: {
+      title: "Confirm the subscription",
+      forOrganization: "For the organization",
+      period: { MONTHLY: "one month", YEARLY: "one year" },
+      pay: "Subscribe",
+      walletOnly: "A subscription is paid with your Yowyob wallet.",
+      signIn: "Sign in to subscribe",
+      paidTitle: "Subscription confirmed",
+      paidBody: (organization: string) =>
+        `The amount was debited from the wallet and the services are active for ${organization}.`,
+    },
     // Mobile money settlement: the buyer has NO Yowyob account, hence no wallet and no validation
     // code. They pay from their own phone, at the provider.
     mobileMoney: {
