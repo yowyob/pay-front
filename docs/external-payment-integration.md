@@ -1,20 +1,28 @@
 # Caisse Yowyob — intégration d'une plateforme
 
 Toute plateforme Yowyob qui vend quelque chose (plan, article, service, billet…) fait régler l'achat
-par **YowYob Payment**, ouvert en SSO. L'acheteur paie **avec son portefeuille** ; seules la recharge et
-le retrait du portefeuille passent par le mobile money (MyCoolPay).
+par **YowYob Payment**, ouvert en SSO. Un acheteur qui a un compte paie **avec son portefeuille** ;
+la recharge et le retrait du portefeuille passent par le mobile money (MyCoolPay). Un acheteur
+**sans compte** peut aussi régler l'achat directement en mobile money (section 3).
+
+| Environnement | Noyau (API) | Caisse (pages ouvertes à l'acheteur) |
+|---|---|---|
+| Production | `https://kernel-core.yowyob.com` | `https://pay.yowyob.com` |
+| Développement | `https://kernel-core-dev.yowyob.com/kernel-api` | `https://pay-dev.yowyob.com` |
+
+Prenez `checkoutUrl` tel que le noyau le rend, sans le recomposer : il pointe déjà vers la bonne caisse.
 
 ```mermaid
 sequenceDiagram
   participant P as Serveur de la plateforme
   participant N as Noyau (kernel-core)
   participant B as Navigateur de l'acheteur
-  participant Y as YowYob Payment (/pay)
+  participant Y as YowYob Payment (pay.yowyob.com)
 
   P->>N: POST /api/payments/checkout-sessions (clé d'API)
   N-->>P: session + checkoutUrl
   P-->>B: ouvrir checkoutUrl (popup ou redirection)
-  B->>Y: /pay/checkout/{id} — connexion SSO si besoin
+  B->>Y: /checkout/{id} — connexion SSO si besoin
   Y-->>B: vendeur, articles, prix, portefeuille
   B->>Y: Acheter (code de validation) ou Annuler
   Y->>N: transfert acheteur -> vendeur
@@ -32,7 +40,8 @@ sequenceDiagram
 - **Une plateforme est une place de marché** : elle n'appartient à personne et vend les produits de
   nombreuses organisations et agences. Elle désigne le vendeur à chaque achat ; l'argent va toujours
   à ce vendeur, jamais à la plateforme, et l'acheteur voit son nom avant de payer.
-- **Une session ne se règle qu'une fois** ; elle expire au bout de **30 minutes**.
+- **Une session ne se règle qu'une fois** ; elle expire au bout de **30 minutes** par défaut
+  (`validitySeconds` pour un autre délai).
 - **Ne livrez qu'après vérification** : le rappel et le message navigateur ne sont pas signés ; relisez
   la session avec votre clé avant de livrer.
 
@@ -68,6 +77,9 @@ Content-Type: application/json
 | `reference` | non | Votre numéro de commande. **Idempotent** : la même référence renvoie la même session (refus si elle désigne un autre achat). Une session annulée ou expirée le reste : pour proposer à nouveau l'achat, utilisez une **nouvelle** référence. |
 | `returnUrl` | non | Adresse **https** publique où renvoyer l'acheteur ; son origine reçoit le `postMessage`. |
 | `webhookUrl` | non | Adresse **https** publique (nom de domaine, pas d'IP ni de réseau interne) avertie à la fin. |
+| `validitySeconds` | non | Délai laissé à l'acheteur, de 60 secondes à 7 jours (30 minutes sans lui). Hors de ces bornes : 400, jamais ramené en silence à une autre échéance. |
+| `beneficiaryActorId`, `beneficiaryName` | non | La personne pour qui l'achat est fait (voir « Payer pour quelqu'un d'autre »). |
+| `commissionBps` | non | Commission fixée par votre application, en points de base (100 = 1 %). Voir « Commission ». |
 
 Réponse `201` :
 
@@ -76,10 +88,28 @@ Réponse `201` :
   "success": true,
   "data": {
     "session": { "id": "…", "status": "OPEN", "amount": 3500, "currency": "XAF", "expiresAt": "…" },
-    "checkoutUrl": "https://kernel-core.yowyob.com/pay/checkout/…"
+    "checkoutUrl": "https://pay.yowyob.com/checkout/…"
   }
 }
 ```
+
+### Payer pour quelqu'un d'autre
+
+Avec `beneficiaryActorId` (et `beneficiaryName`, affiché), l'achat est fait **pour** cette personne.
+Vous transmettez `checkoutUrl` à qui vous voulez : n'importe quelle personne connectée peut payer à
+sa place, et la personne désignée peut aussi payer elle-même. Le rappel (section 4) renvoie
+`beneficiaryActorId`. Sans ces champs, rien ne change.
+
+### Commission
+
+La commission dépend du plan commercial auquel le **vendeur** a souscrit (service PAYMENT) :
+
+- plan sans politique de commission : aucune commission, et un `commissionBps` envoyé est refusé ;
+- taux fixé par l'administrateur, ou taux global : prélevé et versé à la plateforme, vous n'envoyez rien ;
+- taux laissé à l'application : envoyez `commissionBps`, dans la limite du plafond du plan. Il est
+  versé au portefeuille du **propriétaire de votre application**.
+
+Le vendeur reçoit le montant net. Avec un gel des fonds (section 5), c'est ce montant net qui est gelé.
 
 ### Faire souscrire un service Yowyob
 
@@ -111,8 +141,11 @@ En popup :
 ```javascript
 const popup = window.open(checkoutUrl, "yowyob-pay", "width=480,height=760");
 
+// L'origine de la caisse : https://pay.yowyob.com (https://pay-dev.yowyob.com en développement).
+const CAISSE = new URL(checkoutUrl).origin;
+
 window.addEventListener("message", (event) => {
-  if (event.origin !== "https://kernel-core.yowyob.com") return;
+  if (event.origin !== CAISSE) return;
   if (event.data?.type !== "yowyob-checkout") return;
   // { type, sessionId, status: "PAID" | "CANCELLED" | "EXPIRED", reference }
   // Prévenez votre serveur, qui VÉRIFIE la session (section 4) avant de livrer.
@@ -132,6 +165,12 @@ Le vendeur, les articles, le total, l'échéance, et le choix du portefeuille (p
 son organisation s'il en est administrateur) avec son solde. Il **achète** — un code de validation lui
 est envoyé, puis le montant est transféré au vendeur — ou il **annule**. Solde insuffisant : il
 recharge son portefeuille (mobile money) puis revient régler.
+
+**Acheteur sans compte.** La même page lui propose de payer directement en mobile money : un lien
+vers la page du prestataire (MyCoolPay), et un QR code pour payer avec son téléphone quand il lit sur
+un ordinateur. Il n'a ni compte ni portefeuille à créer. Pour vous, rien ne change : la session passe
+à `PAID`, le rappel part, et vous vérifiez la session de la même façon. Seule différence : il n'a pas
+de portefeuille où être remboursé (voir la fin de la section 5).
 
 ## 4. Être averti et vérifier
 
