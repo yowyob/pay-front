@@ -11,9 +11,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/i18n/locale-provider";
-import { bffPost } from "@/lib/bff-client";
+import { bffGet, bffPost } from "@/lib/bff-client";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 /** Portefeuille d'où l'argent peut partir (celui de l'organisation, le sien). */
@@ -25,6 +25,19 @@ export type TransferSource = {
 type MoneyTransferCardProps = {
   sources: TransferSource[];
   onDone?: () => void;
+  /** Code déjà connu (lien partagé, QR scanné ailleurs) : le champ s'ouvre rempli. */
+  initialRecipientCode?: string;
+  formatAmount?: (value: number) => string;
+};
+
+/** Ce qu'un code de réception annonce, lu sans le consommer. */
+type ReceiveCodeAnnouncement = {
+  walletId: string;
+  amount: number | null;
+  reference: string | null;
+  expiresAt: string;
+  /** Vrai : la somme s'impose, un autre montant sera refusé. */
+  amountFixed: boolean;
 };
 
 type ChallengeResponse = {
@@ -40,21 +53,71 @@ type ChallengeResponse = {
  * destinataire sont figés une fois le code demandé — les modifier invalide le code côté serveur,
  * donc on verrouille les champs pour éviter un échec incompréhensible.
  */
-export function MoneyTransferCard({ sources, onDone }: MoneyTransferCardProps) {
+export function MoneyTransferCard({
+  sources,
+  onDone,
+  initialRecipientCode,
+  formatAmount,
+}: MoneyTransferCardProps) {
   const { t } = useLocale();
   const [sourceId, setSourceId] = useState("");
-  const [recipientCode, setRecipientCode] = useState("");
+  const [recipientCode, setRecipientCode] = useState(initialRecipientCode ?? "");
   const [amount, setAmount] = useState("");
   const [reference, setReference] = useState("");
   const [challenge, setChallenge] = useState<ChallengeResponse | null>(null);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
+  // Ce qu'a rendu le noyau, ET pour quel code : garder les deux ensemble permet de dériver
+  // l'affichage plutôt que de remettre l'annonce à zéro depuis l'effet quand le code change. Un
+  // setState synchrone dans un effet enchaîne les rendus, et React le signale à juste titre.
+  const [read, setRead] = useState<{
+    code: string;
+    announcement: ReceiveCodeAnnouncement | null;
+    error: string | null;
+  } | null>(null);
+
+  const cleanCode = recipientCode.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  const codeComplete = cleanCode.length === 8;
+
+  // Interroger le noyau une fois le code entier, et pas à chaque frappe : la route est bornée en
+  // nombre d'appels par minute, et un code partiel n'a rien à annoncer.
+  useEffect(() => {
+    if (!codeComplete) return;
+    let abandoned = false;
+    bffGet<ReceiveCodeAnnouncement>(`/api/payments/receive-codes/${encodeURIComponent(cleanCode)}`)
+      .then((value) => {
+        if (abandoned) return;
+        setRead({ code: cleanCode, announcement: value, error: null });
+        if (value.amountFixed && value.amount !== null) setAmount(String(value.amount));
+        if (value.reference) setReference(value.reference);
+      })
+      .catch((error) => {
+        if (abandoned) return;
+        setRead({
+          code: cleanCode,
+          announcement: null,
+          error: error instanceof Error ? error.message : t.walletOps.transferUnknownCode,
+        });
+      });
+    return () => {
+      abandoned = true;
+    };
+  }, [codeComplete, cleanCode, t]);
+
+  const current = read?.code === cleanCode ? read : null;
+  const announcement = current?.announcement ?? null;
+  const announcementError = current?.error ?? null;
+  const reading = codeComplete && !current;
+
+  const amountFixed = announcement?.amountFixed === true && announcement.amount !== null;
 
   const walletId = sources.some((source) => source.id === sourceId)
     ? sourceId
     : sources[0]?.id;
+  // Un transfert ne part plus vers un code qu'on n'a pas su lire : le noyau le refuserait, autant
+  // ne pas faire partir un code de validation pour rien.
   const canRequest =
-    Boolean(walletId) && recipientCode.trim().length > 0 && Number(amount) > 0;
+    Boolean(walletId) && Boolean(announcement) && Number(amount) > 0;
 
   async function requestCode() {
     if (!walletId) return;
@@ -104,6 +167,7 @@ export function MoneyTransferCard({ sources, onDone }: MoneyTransferCardProps) {
     setAmount("");
     setRecipientCode("");
     setReference("");
+    setRead(null);
   }
 
   return (
@@ -150,6 +214,32 @@ export function MoneyTransferCard({ sources, onDone }: MoneyTransferCardProps) {
           <p id="transfer-target-hint" className="yypay:text-xs yypay:text-muted-foreground">
             {t.walletOps.transferTargetHint}
           </p>
+          {reading ? (
+            <p className="yypay:text-xs yypay:text-muted-foreground">{t.walletOps.transferReading}</p>
+          ) : null}
+          {announcementError ? (
+            <p className="yypay:text-xs yypay:text-destructive" role="alert">
+              {announcementError}
+            </p>
+          ) : null}
+          {announcement ? (
+            <div aria-live="polite" className="yypay:space-y-1">
+              <p className="yypay:text-sm yypay:text-foreground">
+                {amountFixed && announcement.amount !== null
+                  ? t.walletOps.transferAnnouncedAmount(
+                      formatAmount
+                        ? formatAmount(announcement.amount)
+                        : `${announcement.amount} XAF`,
+                    )
+                  : t.walletOps.transferFreeAmount}
+              </p>
+              {announcement.reference ? (
+                <p className="yypay:text-xs yypay:text-muted-foreground">
+                  {t.walletOps.transferAnnouncedReason(announcement.reference)}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         <div className="yypay:space-y-2">
@@ -159,7 +249,8 @@ export function MoneyTransferCard({ sources, onDone }: MoneyTransferCardProps) {
             type="number"
             min="1"
             value={amount}
-            disabled={Boolean(challenge) || busy}
+            disabled={Boolean(challenge) || busy || amountFixed}
+            readOnly={amountFixed}
             onChange={(event) => setAmount(event.target.value)}
           />
         </div>

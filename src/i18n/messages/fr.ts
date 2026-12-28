@@ -381,6 +381,20 @@ const fr = {
     receiveValidFor: (remaining: string) => `Valable encore ${remaining}, pour un seul transfert.`,
     receiveExpired: "Code expiré. Générez-en un nouveau.",
     receiveError: "Impossible de générer le code",
+    receiveAmountLabel: "Somme attendue (facultatif)",
+    receiveAmountHint:
+      "Laissez vide pour un montant libre. Une somme inscrite ici s'impose au payeur : il la voit avant de confirmer, et un autre montant sera refusé.",
+    receiveReasonLabel: "Motif (facultatif)",
+    receiveReasonPlaceholder: "Facture 2026-114",
+    receiveAnnouncedAmount: (amount: string) => `Ce code attend exactement ${amount}.`,
+    receiveFreeAmount: "Montant libre : le payeur saisit la somme.",
+    receiveLinkLabel: "Lien à partager",
+    receiveLinkCopied: "Lien copié",
+    transferReading: "Lecture du code…",
+    transferAnnouncedAmount: (amount: string) => `Ce code attend exactement ${amount}.`,
+    transferAnnouncedReason: (reason: string) => `Motif annoncé : ${reason}`,
+    transferFreeAmount: "Code valable. Le montant est libre.",
+    transferUnknownCode: "Code inconnu, expiré ou déjà utilisé.",
     copy: "Copier",
     copied: "Code copié",
     personalTitle: "Votre portefeuille personnel",
@@ -715,6 +729,18 @@ const fr = {
     directTitle: "Page réservée à l'application mobile",
     directBody:
       "Cette page sert uniquement de retour après une connexion depuis l'application Yowyob Pay. Il n'y a rien à y faire depuis un navigateur.",
+  },
+  receiveCodeLink: {
+    title: "Code de réception",
+    body: "Ce code désigne le portefeuille qui doit être crédité. Ouvrez-le dans votre portefeuille pour voir la somme attendue et payer.",
+    openWallet: "Payer depuis mon portefeuille",
+    copy: "Copier le code",
+    copied: "Code copié",
+    appHint:
+      "Sur un téléphone où Yowyob Pay est installée, ce lien ouvre directement l'application.",
+    invalidTitle: "Lien illisible",
+    invalidBody:
+      "Ce lien ne porte pas de code de réception valable. Demandez un nouveau code au bénéficiaire.",
   },
   // __INSERT_POINT__
 };

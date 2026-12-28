@@ -383,6 +383,20 @@ const en: Messages = {
     receiveValidFor: (remaining: string) => `Valid for ${remaining} more, for a single transfer.`,
     receiveExpired: "Code expired. Generate a new one.",
     receiveError: "Could not generate the code",
+    receiveAmountLabel: "Expected amount (optional)",
+    receiveAmountHint:
+      "Leave empty for a free amount. An amount set here is binding for the payer: they see it before confirming, and any other amount is refused.",
+    receiveReasonLabel: "Reason (optional)",
+    receiveReasonPlaceholder: "Invoice 2026-114",
+    receiveAnnouncedAmount: (amount: string) => `This code expects exactly ${amount}.`,
+    receiveFreeAmount: "Free amount: the payer enters the sum.",
+    receiveLinkLabel: "Link to share",
+    receiveLinkCopied: "Link copied",
+    transferReading: "Reading the code…",
+    transferAnnouncedAmount: (amount: string) => `This code expects exactly ${amount}.`,
+    transferAnnouncedReason: (reason: string) => `Announced reason: ${reason}`,
+    transferFreeAmount: "Valid code. The amount is free.",
+    transferUnknownCode: "Unknown, expired or already used code.",
     copy: "Copy",
     copied: "Code copied",
     personalTitle: "Your personal wallet",
@@ -717,6 +731,17 @@ const en: Messages = {
     directTitle: "This page belongs to the mobile app",
     directBody:
       "It only serves as the return step after a sign-in from the Yowyob Pay app. There is nothing to do here from a browser.",
+  },
+  receiveCodeLink: {
+    title: "Receive code",
+    body: "This code identifies the wallet to credit. Open it in your wallet to see the expected amount and pay.",
+    openWallet: "Pay from my wallet",
+    copy: "Copy the code",
+    copied: "Code copied",
+    appHint: "On a phone with Yowyob Pay installed, this link opens the app directly.",
+    invalidTitle: "Unreadable link",
+    invalidBody:
+      "This link does not carry a valid receive code. Ask the recipient for a new code.",
   },
   // __INSERT_POINT__
 };
