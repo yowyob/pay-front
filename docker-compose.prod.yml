@@ -31,6 +31,14 @@ services:
       PAYMENT_FAILURE_CALLBACK_URL: "https://${DOMAINE}${BASE_PATH:-}/console?payment=failure"
       PAYMENT_DIRECT_SUCCESS_CALLBACK_URL: "https://${DOMAINE}${BASE_PATH:-}/direct-payment/return?payment=success"
       PAYMENT_DIRECT_FAILURE_CALLBACK_URL: "https://${DOMAINE}${BASE_PATH:-}/direct-payment/return?payment=failure"
+      # Liens d'application verifies. Les deux routes /.well-known/ rendent 404 tant que ces
+      # variables sont vides : c'est voulu, un fichier vide ferait croire au systeme que le
+      # domaine ne reconnait aucune application. L'empreinte est celle du certificat de
+      # signature de l'APK, et le jour d'une mise en ligne sur le Play Store il faut AJOUTER
+      # celle de Google, qui re-signe.
+      ANDROID_APP_PACKAGE: "${ANDROID_APP_PACKAGE:-}"
+      ANDROID_CERT_FINGERPRINTS: "${ANDROID_CERT_FINGERPRINTS:-}"
+      APPLE_APP_IDS: "${APPLE_APP_IDS:-}"
     healthcheck:
       test: ["CMD-SHELL","wget -qO- http://127.0.0.1:3000${BASE_PATH:-}/ >/dev/null 2>&1 || exit 1"]
       interval: 20s
