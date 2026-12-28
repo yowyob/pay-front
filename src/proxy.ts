@@ -7,7 +7,20 @@ import {
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-const PUBLIC_PATHS = ["/", "/login", "/tenants", "/organizations"];
+/**
+ * « /mobile/retour » est public, et il doit l'être : le navigateur qui arrive du portail
+ * de connexion ne porte aucune session de ce front. Le protéger faisait pire que
+ * fermer la porte — la redirection vers /login efface la chaîne de requête, donc le
+ * code d'autorisation que le portail vient de rendre était PERDU, et l'application
+ * mobile attendait un retour qui n'arrivait jamais.
+ */
+const PUBLIC_PATHS = [
+  "/",
+  "/login",
+  "/tenants",
+  "/organizations",
+  "/mobile/retour",
+];
 
 /**
  * Règlement d'un achat : PUBLIC, et c'est le cœur de la caisse commune.
@@ -21,7 +34,7 @@ const PUBLIC_PATHS = ["/", "/login", "/tenants", "/organizations"];
  * vaut invitation — c'est la doctrine du noyau pour tout le parcours invité. Le chemin par
  * portefeuille, lui, reste derrière la connexion : la page ne le propose qu'à une session établie.
  */
-const PUBLIC_PREFIXES = ["/checkout/"];
+const PUBLIC_PREFIXES = ["/checkout/", "/.well-known/"];
 
 function redirectTo(request: NextRequest, pathname: string) {
   const url = request.nextUrl.clone();
