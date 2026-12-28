@@ -34,7 +34,19 @@ const PUBLIC_PATHS = [
  * vaut invitation — c'est la doctrine du noyau pour tout le parcours invité. Le chemin par
  * portefeuille, lui, reste derrière la connexion : la page ne le propose qu'à une session établie.
  */
-const PUBLIC_PREFIXES = ["/checkout/", "/.well-known/"];
+const PUBLIC_PREFIXES = ["/checkout/", "/.well-known/", "/p/"];
+
+/**
+ * « /p/ » : la page d'un code de réception, celle que porte le QR affiché par le bénéficiaire.
+ *
+ * Elle doit être publique pour la même raison que « /mobile/retour » : celui qui scanne un QR
+ * n'a aucune session de ce front, et souvent pas de compte du tout. La redirection vers /login
+ * effaçait la page, donc le code qu'on venait de scanner était perdu avant même d'être lu.
+ *
+ * Rien n'y est exposé pour autant : la page affiche le code, et c'est tout. Elle n'interroge pas
+ * le noyau -- lire ce qu'un code annonce demande une session -- et relève vers la console, qui
+ * exige la connexion comme avant.
+ */
 
 function redirectTo(request: NextRequest, pathname: string) {
   const url = request.nextUrl.clone();
