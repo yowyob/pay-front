@@ -707,6 +707,17 @@ const en: Messages = {
       walletInstead: "Pay with my wallet",
     },
   },
+  mobileReturn: {
+    title: "Back to the app",
+    body: "You are signed in. We are reopening the Yowyob Pay app.",
+    openApp: "Open the app",
+    hint: "If nothing happens, switch back to the app: it already has your sign-in.",
+    refusedTitle: "Sign-in refused",
+    refusedBody: "The portal refused this sign-in. Start again from the app.",
+    directTitle: "This page belongs to the mobile app",
+    directBody:
+      "It only serves as the return step after a sign-in from the Yowyob Pay app. There is nothing to do here from a browser.",
+  },
   // __INSERT_POINT__
 };
 

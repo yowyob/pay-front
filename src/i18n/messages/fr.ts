@@ -705,6 +705,17 @@ const fr = {
       walletInstead: "Payer par mon portefeuille",
     },
   },
+  mobileReturn: {
+    title: "Retour à l'application",
+    body: "Ta connexion est validée. Nous rouvrons l'application Yowyob Pay.",
+    openApp: "Ouvrir l'application",
+    hint: "Si rien ne se passe, reviens à l'application : elle a déjà reçu ta connexion.",
+    refusedTitle: "Connexion refusée",
+    refusedBody: "Le portail a refusé cette connexion. Reprends depuis l'application.",
+    directTitle: "Page réservée à l'application mobile",
+    directBody:
+      "Cette page sert uniquement de retour après une connexion depuis l'application Yowyob Pay. Il n'y a rien à y faire depuis un navigateur.",
+  },
   // __INSERT_POINT__
 };
 
