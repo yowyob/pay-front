@@ -29,6 +29,11 @@ export type PaymentActivityItem = {
   detailKey?: ActivityDetailKey;
   /** Plan ou pack réglé par débit du portefeuille (sans ordre de paiement mobile money). */
   paidFromWallet?: boolean;
+  /**
+   * Nom de l'autre partie d'un transfert. Absent sur les mouvements sans contrepartie interne,
+   * et sur les transferts antérieurs à la colonne du noyau qui la retient.
+   */
+  counterpartyName?: string;
   createdAt?: string;
 };
 
@@ -224,6 +229,21 @@ function isTechnicalIdentifier(value: string): boolean {
  * un préfixe court et stable.
  */
 export function formatActivityDetail(item: PaymentActivityItem, t: Messages): string {
+  // Qui, d'abord. « Envoyé » seul ne dit pas à qui, et un motif comme « Facture 2026-114 » ne le
+  // dit pas davantage ; le motif se range derrière le nom plutôt qu'à sa place.
+  const counterparty = item.counterpartyName?.trim();
+  if (counterparty) {
+    const nomme =
+      item.type === "TRANSFER_OUT"
+        ? t.transactionList.details.sentTo(counterparty)
+        : item.type === "TRANSFER_IN"
+          ? t.transactionList.details.receivedFrom(counterparty)
+          : null;
+    if (nomme) {
+      const motif = item.reference?.trim();
+      return motif && !isTechnicalIdentifier(motif) ? `${nomme} · ${motif}` : nomme;
+    }
+  }
   const detail = item.detail?.trim();
   const readable = detail && !isTechnicalIdentifier(detail) ? detail : undefined;
   const label = item.detailKey ? t.transactionList.details[item.detailKey] : undefined;
@@ -312,6 +332,7 @@ export function fromWalletTransaction(
     amount: transaction.amount,
     currency,
     reference: transaction.reference,
+    counterpartyName: transaction.counterpartyName ?? undefined,
     createdAt: transaction.createdAt,
   };
 }

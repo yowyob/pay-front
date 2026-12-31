@@ -124,6 +124,8 @@ const fr = {
       rechargeCredited: "Rechargement crédité sur le portefeuille",
       mobileMoney: "Paiement par mobile money",
       paidFromWallet: "Payé par le portefeuille",
+      sentTo: (name: string) => `Envoyé à ${name}`,
+      receivedFrom: (name: string) => `Reçu de ${name}`,
       reference: (code: string) => `Réf. ${code}`,
     },
     noWalletTitle: "Historique",
@@ -391,6 +393,9 @@ const fr = {
     receiveLinkLabel: "Lien à partager",
     receiveLinkCopied: "Lien copié",
     transferReading: "Lecture du code…",
+    transferRecipient: (name: string) => `Vous payez ${name}.`,
+    transferRecipientUnknown:
+      "Ce portefeuille n'affiche aucun nom. Assurez-vous du code avant de payer.",
     transferAnnouncedAmount: (amount: string) => `Ce code attend exactement ${amount}.`,
     transferAnnouncedReason: (reason: string) => `Motif annoncé : ${reason}`,
     transferFreeAmount: "Code valable. Le montant est libre.",

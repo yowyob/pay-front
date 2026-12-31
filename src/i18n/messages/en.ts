@@ -126,6 +126,8 @@ const en: Messages = {
       rechargeCredited: "Top-up credited to the wallet",
       mobileMoney: "Mobile money payment",
       paidFromWallet: "Paid from the wallet",
+      sentTo: (name: string) => `Sent to ${name}`,
+      receivedFrom: (name: string) => `Received from ${name}`,
       reference: (code: string) => `Ref. ${code}`,
     },
     noWalletTitle: "History",
@@ -393,6 +395,9 @@ const en: Messages = {
     receiveLinkLabel: "Link to share",
     receiveLinkCopied: "Link copied",
     transferReading: "Reading the code…",
+    transferRecipient: (name: string) => `You are paying ${name}.`,
+    transferRecipientUnknown:
+      "This wallet shows no name. Make sure of the code before paying.",
     transferAnnouncedAmount: (amount: string) => `This code expects exactly ${amount}.`,
     transferAnnouncedReason: (reason: string) => `Announced reason: ${reason}`,
     transferFreeAmount: "Valid code. The amount is free.",

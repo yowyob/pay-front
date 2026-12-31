@@ -33,6 +33,8 @@ type MoneyTransferCardProps = {
 /** Ce qu'un code de réception annonce, lu sans le consommer. */
 type ReceiveCodeAnnouncement = {
   walletId: string;
+  /** Qui encaissera. Vide quand le portefeuille n'affiche aucun nom. */
+  recipientName: string | null;
   amount: number | null;
   reference: string | null;
   expiresAt: string;
@@ -224,6 +226,19 @@ export function MoneyTransferCard({
           ) : null}
           {announcement ? (
             <div aria-live="polite" className="yypay:space-y-1">
+              {/* Un code se tape à la main : payer sans savoir à qui, c'est se tromper de
+                  destinataire sans s'en apercevoir. */}
+              <p
+                className={
+                  announcement.recipientName
+                    ? "yypay:text-sm yypay:font-medium yypay:text-foreground"
+                    : "yypay:text-sm yypay:font-medium yypay:text-amber-700"
+                }
+              >
+                {announcement.recipientName
+                  ? t.walletOps.transferRecipient(announcement.recipientName)
+                  : t.walletOps.transferRecipientUnknown}
+              </p>
               <p className="yypay:text-sm yypay:text-foreground">
                 {amountFixed && announcement.amount !== null
                   ? t.walletOps.transferAnnouncedAmount(

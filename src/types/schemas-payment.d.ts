@@ -20,6 +20,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/agencies/{agencyId}/withdrawal-policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["policy"];
+        put: operations["setPolicy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/commerce/service-prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listServicePrices"];
+        put: operations["applyServicePrice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/commerce/options/free-service-activation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["applyFreeActivation"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/commerce/bundle-discounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listBundleDiscounts"];
+        put: operations["applyBundleDiscount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commercial-plans/{planCode}/auto-renewal": {
         parameters: {
             query?: never;
@@ -47,6 +111,102 @@ export interface paths {
         put?: never;
         post: operations["enableAutoRenewal_1"];
         delete: operations["disableAutoRenewal_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commercial-plans/renewal-orders/{orderId}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refreshRenewalOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/renewal-orders/{orderId}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refreshRenewalOrder_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commercial-plans/auto-renewals/process": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["processAutoRenewals"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/auto-renewals/process": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["processAutoRenewals_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/service-bundles/wallet-checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirmWalletCheckout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/service-bundles/wallet-checkout/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestWalletCheckout"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -148,6 +308,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/plans/{code}/purchase/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["purchaseChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/{code}/delete-challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["challengeDelete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/{code}/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["challengeSave"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/wallets": {
         parameters: {
             query?: never;
@@ -158,6 +366,70 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["createWallet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/withdrawals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listWithdrawals"];
+        put?: never;
+        post: operations["withdraw"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/withdrawals/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestWithdrawalChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["transfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/transfers/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestTransferChallenge"];
         delete?: never;
         options?: never;
         head?: never;
@@ -180,6 +452,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/wallets/{walletId}/receive-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["issueReceiveCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/wallets/{walletId}/pay": {
         parameters: {
             query?: never;
@@ -196,6 +484,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/wallets/{walletId}/payout-numbers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post: operations["add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/payout-numbers/{numberId}/withdrawals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdraw_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/payout-numbers/{numberId}/withdrawals/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdrawalChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/payout-numbers/{numberId}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/pay/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestPaymentChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/wallets/recharge-orders/{orderId}/refresh": {
         parameters: {
             query?: never;
@@ -206,6 +574,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["refreshRechargeOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["myWallet"];
+        put?: never;
+        post: operations["ensureMyWallet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/agency/{agencyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createAgencyWallet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/agency/{agencyId}/recharge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["rechargeAgencyWallet"];
         delete?: never;
         options?: never;
         head?: never;
@@ -260,6 +676,614 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/guest-checkout/{sessionId}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refresh_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/guest-checkout/{sessionId}/mobile-money": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["payer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getEscrowBySubject"];
+        put?: never;
+        post: operations["hold"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows/{escrowId}/unfreeze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["unfreeze"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows/{escrowId}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["release"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows/{escrowId}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows/{escrowId}/freeze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["freeze"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows/{escrowId}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestHoldChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/compensations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["compensate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/hold/settle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["settle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/hold/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["release_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/hold/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refund_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["challenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["expect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections/{collectionId}/remit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["remit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections/{collectionId}/remit/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestRemitChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections/{collectionId}/correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["correct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections/{collectionId}/collected": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["declareCollected"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections/{collectionId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/agencies/{agencyId}/withdrawal-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/agencies/withdrawal-requests/{requestId}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decide_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["forSubject"];
+        put?: never;
+        post: operations["open"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdraw_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/take": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["take"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/request-information": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestInformation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["messages"];
+        put?: never;
+        post: operations["postMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/mediation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["mediation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["evidence"];
+        put?: never;
+        post: operations["addEvidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decide_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["close"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/appeal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["appeal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commercial-plans/{planCode}/wallet-checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirmWalletCheckout_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commercial-plans/{planCode}/wallet-checkout/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestWalletCheckout_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commercial-plans/{planCode}/quote": {
         parameters: {
             query?: never;
@@ -301,7 +1325,119 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["refresh_2"];
+        post: operations["refresh_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/commerce/service-prices/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["challengeServicePrice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/commerce/options/free-service-activation/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["challengeFreeActivation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/commerce/bundle-discounts/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["challengeBundleDiscount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commercial-plans/renewal-orders/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getRenewalOrder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/renewal-orders/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getRenewalOrder_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commercial-plans/renewal-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRenewalOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/renewal-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRenewalOrders_1"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -420,6 +1556,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/withdrawals/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["withdrawalAvailability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/wallets/{walletId}": {
         parameters: {
             query?: never;
@@ -468,6 +1620,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/wallets/{walletId}/holds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/wallets/{walletId}/can-operate": {
         parameters: {
             query?: never;
@@ -476,6 +1644,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["canOperate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/visible": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["visibleWallets"];
         put?: never;
         post?: never;
         delete?: never;
@@ -516,6 +1700,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/receive-codes/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["readReceiveCode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/orders/{id}": {
         parameters: {
             query?: never;
@@ -532,7 +1732,199 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/commercial-plans/orders": {
+    "/api/payments/guest-checkout/{sessionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["view"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/guest-checkout/{sessionId}/qr.png": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["qr"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/escrows/{escrowId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getEscrow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/compensation-fund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["compensationFund"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["view_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/checkout-sessions/{id}/hold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["hold_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections/{collectionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCollection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/cash-collections/outstanding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["outstanding"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/agencies/withdrawal-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["requests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/agencies/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/{disputeId}/history": {
         parameters: {
             query?: never;
             header?: never;
@@ -548,6 +1940,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/disputes/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["queue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/disputes/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commercial-plans/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["history_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commercial-plans/orders/{orderId}": {
         parameters: {
             query?: never;
@@ -555,10 +1995,42 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_2"];
+        get: operations["get_4"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/commerce/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/wallets/{walletId}/payout-numbers/{numberId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["remove"];
         options?: never;
         head?: never;
         patch?: never;
@@ -578,6 +2050,8 @@ export interface components {
             periodDays?: number;
             serviceCodes?: string[];
             active?: boolean;
+            challengeToken?: string;
+            mfaCode?: string;
         };
         ApiResponsePlanResponse: {
             success?: boolean;
@@ -598,6 +2072,92 @@ export interface components {
             serviceCodes?: string[];
             active?: boolean;
         };
+        CeilingRequest: {
+            ceiling?: number;
+        };
+        ApiResponseVoid: {
+            success?: boolean;
+            data?: unknown;
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ServicePriceRequest: {
+            serviceCode?: string;
+            /** @enum {string} */
+            billingPeriod?: "MONTHLY" | "YEARLY";
+            amount?: number;
+            currency?: string;
+            active?: boolean;
+            challengeToken?: string;
+            code?: string;
+        };
+        ApiResponseServicePriceView: {
+            success?: boolean;
+            data?: components["schemas"]["ServicePriceView"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ServicePriceView: {
+            /** Format: uuid */
+            id?: string;
+            serviceCode?: string;
+            billingPeriod?: string;
+            amount?: number;
+            currency?: string;
+            active?: boolean;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        FreeActivationRequest: {
+            enabled?: boolean;
+            challengeToken?: string;
+            code?: string;
+        };
+        ApiResponseOptionsView: {
+            success?: boolean;
+            data?: components["schemas"]["OptionsView"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        OptionsView: {
+            freeServiceActivation?: boolean;
+            /** Format: uuid */
+            updatedByUserId?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        BundleDiscountRequest: {
+            /** Format: int32 */
+            minServices?: number;
+            discountPercent?: number;
+            active?: boolean;
+            challengeToken?: string;
+            code?: string;
+        };
+        ApiResponseBundleDiscountView: {
+            success?: boolean;
+            data?: components["schemas"]["BundleDiscountView"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        BundleDiscountView: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: int32 */
+            minServices?: number;
+            discountPercent?: number;
+            active?: boolean;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
         AutoRenewalRequest: {
             /** Format: uuid */
             organizationId?: string;
@@ -608,7 +2168,7 @@ export interface components {
             /** @enum {string} */
             provider?: "MYCOOLPAY" | "STRIPE";
             /** @enum {string} */
-            method?: "MOBILE_MONEY" | "CARD";
+            method?: "MOBILE_MONEY" | "ORANGE_MONEY" | "MTN_MOBILE_MONEY" | "CARD";
             payerReference?: string;
         };
         ApiResponseAutoRenewalResponse: {
@@ -639,30 +2199,76 @@ export interface components {
             /** Format: date-time */
             updatedAt?: string;
         };
-        ServiceBundleQuoteRequest: {
-            services?: string[];
-            /** @enum {string} */
-            billingPeriod?: "MONTHLY" | "YEARLY";
-        };
-        ApiResponseServiceBundleQuoteResponse: {
+        ApiResponseRenewalOrderResponse: {
             success?: boolean;
-            data?: components["schemas"]["ServiceBundleQuoteResponse"];
+            data?: components["schemas"]["RenewalOrderResponse"];
             message?: string;
             errorCode?: string;
             /** Format: date-time */
             timestamp?: string;
         };
-        ServiceBundleQuoteResponse: {
-            billingPeriod?: string;
-            lines?: components["schemas"]["ServicePriceResponse"][];
-            total?: number;
-            currency?: string;
-        };
-        ServicePriceResponse: {
-            serviceCode?: string;
+        RenewalOrderResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            tenantId?: string;
+            /** Format: uuid */
+            organizationId?: string;
+            /** Format: uuid */
+            sourceOrderId?: string;
+            planCode?: string;
+            addOnCodes?: string[];
+            services?: string[];
             billingPeriod?: string;
             amount?: number;
             currency?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            /** Format: uuid */
+            paymentOrderId?: string;
+            /** @enum {string} */
+            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED" | "EXPIRED";
+            /** Format: date-time */
+            upcomingNotificationSentAt?: string;
+            /** Format: date-time */
+            finalNotificationSentAt?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        ApiResponseRenewalProcessResult: {
+            success?: boolean;
+            data?: components["schemas"]["RenewalProcessResult"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        RenewalProcessResult: {
+            /** Format: int32 */
+            inspected?: number;
+            /** Format: int32 */
+            due?: number;
+            /** Format: int32 */
+            created?: number;
+            /** Format: int32 */
+            refreshed?: number;
+            /** Format: int32 */
+            activated?: number;
+            /** Format: int32 */
+            failed?: number;
+            /** Format: int32 */
+            skipped?: number;
+        };
+        WalletCheckoutConfirmRequest: {
+            /** Format: uuid */
+            checkoutId?: string;
+            services?: string[];
+            /** @enum {string} */
+            billingPeriod?: "MONTHLY" | "YEARLY";
+            challengeToken?: string;
+            code?: string;
         };
         ApiResponseServiceBundleOrderResponse: {
             success?: boolean;
@@ -686,11 +2292,57 @@ export interface components {
             /** Format: uuid */
             paymentOrderId?: string;
             /** @enum {string} */
-            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED";
+            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED" | "EXPIRED";
             /** Format: date-time */
             createdAt?: string;
             /** Format: date-time */
             updatedAt?: string;
+        };
+        ServiceBundleQuoteRequest: {
+            services?: string[];
+            /** @enum {string} */
+            billingPeriod?: "MONTHLY" | "YEARLY";
+        };
+        ApiResponseWalletCheckoutChallengeResponse: {
+            success?: boolean;
+            data?: components["schemas"]["WalletCheckoutChallengeResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        WalletCheckoutChallengeResponse: {
+            /** Format: uuid */
+            checkoutId?: string;
+            amount?: number;
+            currency?: string;
+            challengeToken?: string;
+            /** Format: int64 */
+            expiresInSeconds?: number;
+            codePreview?: string;
+        };
+        ApiResponseServiceBundleQuoteResponse: {
+            success?: boolean;
+            data?: components["schemas"]["ServiceBundleQuoteResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ServiceBundleQuoteResponse: {
+            billingPeriod?: string;
+            lines?: components["schemas"]["ServicePriceResponse"][];
+            subtotal?: number;
+            discountPercent?: number;
+            discountAmount?: number;
+            total?: number;
+            currency?: string;
+        };
+        ServicePriceResponse: {
+            serviceCode?: string;
+            billingPeriod?: string;
+            amount?: number;
+            currency?: string;
         };
         ServiceBundleCheckoutRequest: {
             /** Format: uuid */
@@ -702,11 +2354,9 @@ export interface components {
             /** @enum {string} */
             provider?: "MYCOOLPAY" | "STRIPE";
             /** @enum {string} */
-            method?: "MOBILE_MONEY" | "CARD";
+            method?: "MOBILE_MONEY" | "ORANGE_MONEY" | "MTN_MOBILE_MONEY" | "CARD";
             payerReference?: string;
             idempotencyKey?: string;
-            callbackUrl?: string;
-            failureCallbackUrl?: string;
         };
         ApiResponseServiceBundleCheckoutResponse: {
             success?: boolean;
@@ -722,7 +2372,7 @@ export interface components {
             /** Format: uuid */
             paymentOrderId?: string;
             /** @enum {string} */
-            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED";
+            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED" | "EXPIRED";
             amount?: number;
             currency?: string;
             redirectUrl?: string;
@@ -776,11 +2426,9 @@ export interface components {
             /** @enum {string} */
             provider?: "MYCOOLPAY" | "STRIPE";
             /** @enum {string} */
-            method?: "MOBILE_MONEY" | "CARD";
+            method?: "MOBILE_MONEY" | "ORANGE_MONEY" | "MTN_MOBILE_MONEY" | "CARD";
             payerReference?: string;
             idempotencyKey?: string;
-            callbackUrl?: string;
-            failureCallbackUrl?: string;
         };
         ApiResponseCommercialPlanCheckoutResponse: {
             success?: boolean;
@@ -796,7 +2444,7 @@ export interface components {
             /** Format: uuid */
             paymentOrderId?: string;
             /** @enum {string} */
-            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED";
+            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED" | "EXPIRED";
             planCode?: string;
             addOnCodes?: string[];
             services?: string[];
@@ -808,6 +2456,8 @@ export interface components {
         PurchaseRequest: {
             /** Format: uuid */
             organizationId?: string;
+            challengeToken?: string;
+            mfaCode?: string;
         };
         ApiResponseSubscriptionResponse: {
             success?: boolean;
@@ -827,9 +2477,24 @@ export interface components {
             paidUntil?: string;
             active?: boolean;
         };
+        ApiResponseChallengeResponse: {
+            success?: boolean;
+            data?: components["schemas"]["ChallengeResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ChallengeResponse: {
+            challengeToken?: string;
+            /** Format: int64 */
+            expiresInSeconds?: number;
+            codePreview?: string;
+        };
         CreateWalletRequest: {
             /** Format: uuid */
             ownerId?: string;
+            ownerType?: string;
             ownerName?: string;
         };
         ApiResponseWalletResponse: {
@@ -845,12 +2510,76 @@ export interface components {
             id?: string;
             /** Format: uuid */
             ownerId?: string;
+            ownerType?: string;
             ownerName?: string;
             balance?: number;
             /** Format: date-time */
             createdAt?: string;
             /** Format: date-time */
             updatedAt?: string;
+        };
+        WithdrawalRequest: {
+            amount?: number;
+            currency?: string;
+            phoneNumber?: string;
+            /** @enum {string} */
+            method?: "MOBILE_MONEY" | "ORANGE_MONEY" | "MTN_MOBILE_MONEY" | "CARD";
+            recipientName?: string;
+            challengeToken?: string;
+            code?: string;
+        };
+        ApiResponseTransactionResponse: {
+            success?: boolean;
+            data?: components["schemas"]["TransactionResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        TransactionResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            walletId?: string;
+            amount?: number;
+            type?: string;
+            status?: string;
+            reference?: string;
+            /** Format: uuid */
+            counterpartyWalletId?: string;
+            counterpartyName?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        WithdrawalChallengeRequest: {
+            amount?: number;
+            phoneNumber?: string;
+        };
+        ApiResponsePaymentChallengeResponse: {
+            success?: boolean;
+            data?: components["schemas"]["PaymentChallengeResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        PaymentChallengeResponse: {
+            challengeToken?: string;
+            /** Format: int64 */
+            expiresInSeconds?: number;
+            codePreview?: string;
+        };
+        TransferRequest: {
+            recipientCode?: string;
+            amount?: number;
+            reference?: string;
+            challengeToken?: string;
+            code?: string;
+        };
+        TransferChallengeRequest: {
+            recipientCode?: string;
+            amount?: number;
+            reference?: string;
         };
         WalletRechargeRequest: {
             amount?: number;
@@ -859,11 +2588,9 @@ export interface components {
             /** @enum {string} */
             provider?: "MYCOOLPAY" | "STRIPE";
             /** @enum {string} */
-            method?: "MOBILE_MONEY" | "CARD";
+            method?: "MOBILE_MONEY" | "ORANGE_MONEY" | "MTN_MOBILE_MONEY" | "CARD";
             payerReference?: string;
             idempotencyKey?: string;
-            callbackUrl?: string;
-            failureCallbackUrl?: string;
         };
         ApiResponseWalletRechargeResponse: {
             success?: boolean;
@@ -883,7 +2610,7 @@ export interface components {
             /** Format: uuid */
             transactionId?: string;
             /** @enum {string} */
-            status?: "PENDING_PAYMENT" | "RECHARGED" | "FAILED" | "CANCELLED";
+            status?: "PENDING_PAYMENT" | "RECHARGED" | "FAILED" | "CANCELLED" | "EXPIRED";
             amount?: number;
             currency?: string;
             redirectUrl?: string;
@@ -893,29 +2620,76 @@ export interface components {
             /** Format: date-time */
             updatedAt?: string;
         };
-        TransactionRequest: {
+        ReceiveCodeRequest: {
+            /** Format: int32 */
+            validitySeconds?: number;
             amount?: number;
             reference?: string;
         };
-        ApiResponseTransactionResponse: {
+        ApiResponseReceiveCodeResponse: {
             success?: boolean;
-            data?: components["schemas"]["TransactionResponse"];
+            data?: components["schemas"]["ReceiveCodeResponse"];
             message?: string;
             errorCode?: string;
             /** Format: date-time */
             timestamp?: string;
         };
-        TransactionResponse: {
+        ReceiveCodeResponse: {
+            code?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            /** Format: int64 */
+            expiresInSeconds?: number;
+            amount?: number;
+            reference?: string;
+        };
+        TransactionRequest: {
+            amount?: number;
+            reference?: string;
+            challengeToken?: string;
+            code?: string;
+        };
+        AddPayoutNumberRequest: {
+            phoneNumber?: string;
+            /** @enum {string} */
+            method?: "MOBILE_MONEY" | "ORANGE_MONEY" | "MTN_MOBILE_MONEY" | "CARD";
+        };
+        ApiResponsePayoutNumberResponse: {
+            success?: boolean;
+            data?: components["schemas"]["PayoutNumberResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        PayoutNumberResponse: {
             /** Format: uuid */
             id?: string;
-            /** Format: uuid */
-            walletId?: string;
-            amount?: number;
-            type?: string;
+            maskedPhone?: string;
+            operator?: string;
             status?: string;
-            reference?: string;
+            /** Format: date-time */
+            codeExpiresAt?: string;
+            /** Format: date-time */
+            verifiedAt?: string;
             /** Format: date-time */
             createdAt?: string;
+        };
+        PayoutNumberWithdrawalRequest: {
+            amount?: number;
+            currency?: string;
+            challengeToken?: string;
+            code?: string;
+        };
+        PayoutNumberChallengeRequest: {
+            amount?: number;
+        };
+        VerifyPayoutNumberRequest: {
+            code?: string;
+        };
+        PaymentChallengeRequest: {
+            amount?: number;
+            reference?: string;
         };
         InitiatePaymentRequest: {
             clientId?: string;
@@ -926,11 +2700,10 @@ export interface components {
             /** @enum {string} */
             provider?: "MYCOOLPAY" | "STRIPE";
             /** @enum {string} */
-            method?: "MOBILE_MONEY" | "CARD";
+            method?: "MOBILE_MONEY" | "ORANGE_MONEY" | "MTN_MOBILE_MONEY" | "CARD";
             payerReference?: string;
             description?: string;
             callbackUrl?: string;
-            failureCallbackUrl?: string;
         };
         ApiResponsePaymentOrderResponse: {
             success?: boolean;
@@ -966,6 +2739,464 @@ export interface components {
             /** Format: date-time */
             timestamp?: string;
         };
+        ApiResponseIssueResponse: {
+            success?: boolean;
+            data?: components["schemas"]["IssueResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        IssueResponse: {
+            /** Format: uuid */
+            sessionId?: string;
+            status?: string;
+            amount?: number;
+            currency?: string;
+        };
+        PayerRequest: {
+            phone?: string;
+            email?: string;
+        };
+        ApiResponsePaiementResponse: {
+            success?: boolean;
+            data?: components["schemas"]["PaiementResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        PaiementResponse: {
+            paymentUrl?: string;
+            qrCode?: string;
+            status?: string;
+            amount?: number;
+            currency?: string;
+        };
+        EscrowHoldRequest: {
+            subjectType?: string;
+            /** Format: uuid */
+            subjectId?: string;
+            /** Format: uuid */
+            payerWalletId?: string;
+            currency?: string;
+            shares?: components["schemas"]["ShareDto"][];
+            challengeToken?: string;
+            code?: string;
+            /** Format: uuid */
+            orderId?: string;
+        };
+        ShareDto: {
+            /** @enum {string} */
+            role?: "MERCHANT" | "COURIER" | "PLATFORM";
+            /** Format: uuid */
+            walletId?: string;
+            amount?: number;
+        };
+        ApiResponseEscrowResponse: {
+            success?: boolean;
+            data?: components["schemas"]["EscrowResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        EscrowResponse: {
+            /** Format: uuid */
+            id?: string;
+            subjectType?: string;
+            /** Format: uuid */
+            subjectId?: string;
+            /** Format: uuid */
+            payerWalletId?: string;
+            /** Format: uuid */
+            orderId?: string;
+            amount?: number;
+            refundedAmount?: number;
+            currency?: string;
+            status?: string;
+            statusReason?: string;
+            shares?: components["schemas"]["ShareDto"][];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: date-time */
+            settledAt?: string;
+        };
+        ReasonRequest: {
+            reason?: string;
+        };
+        DecisionRequest: {
+            refund?: number;
+            /** @enum {string} */
+            chargedRole?: "MERCHANT" | "COURIER" | "PLATFORM";
+            reason?: string;
+        };
+        CompensationRequest: {
+            /** Format: uuid */
+            beneficiaryWalletId?: string;
+            amount?: number;
+            reference?: string;
+        };
+        ApiResponseCompensationResponse: {
+            success?: boolean;
+            data?: components["schemas"]["CompensationResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        CompensationResponse: {
+            /** Format: uuid */
+            id?: string;
+            reference?: string;
+            /** Format: uuid */
+            fundWalletId?: string;
+            /** Format: uuid */
+            beneficiaryWalletId?: string;
+            amount?: number;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        CheckoutItem: {
+            label?: string;
+            description?: string;
+            /** Format: int32 */
+            quantity?: number;
+            unitAmount?: number;
+        };
+        CheckoutSubscription: {
+            /** Format: uuid */
+            organizationId?: string;
+            services?: string[];
+            /** @enum {string} */
+            billingPeriod?: "MONTHLY" | "YEARLY";
+        };
+        CreateRequest: {
+            /** Format: uuid */
+            merchantOrganizationId?: string;
+            /** Format: uuid */
+            merchantAgencyId?: string;
+            items?: components["schemas"]["CheckoutItem"][];
+            currency?: string;
+            reference?: string;
+            returnUrl?: string;
+            webhookUrl?: string;
+            /** Format: int32 */
+            validitySeconds?: number;
+            hold?: components["schemas"]["HoldRequest"];
+            /** Format: uuid */
+            beneficiaryActorId?: string;
+            beneficiaryName?: string;
+            /** Format: int32 */
+            commissionBps?: number;
+            subscription?: components["schemas"]["CheckoutSubscription"];
+        };
+        HoldRequest: {
+            enabled?: boolean;
+            /** Format: int64 */
+            expiresInSeconds?: number;
+            expiryAction?: string;
+        };
+        ApiResponseCreatedResponse: {
+            success?: boolean;
+            data?: components["schemas"]["CreatedResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        CreatedResponse: {
+            session?: components["schemas"]["SessionResponse"];
+            checkoutUrl?: string;
+        };
+        SessionResponse: {
+            /** Format: uuid */
+            id?: string;
+            status?: string;
+            /** Format: uuid */
+            merchantOrganizationId?: string;
+            /** Format: uuid */
+            merchantAgencyId?: string;
+            items?: components["schemas"]["CheckoutItem"][];
+            amount?: number;
+            currency?: string;
+            reference?: string;
+            returnUrl?: string;
+            /** Format: uuid */
+            transactionId?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            /** Format: date-time */
+            completedAt?: string;
+            /** Format: uuid */
+            beneficiaryActorId?: string;
+            beneficiaryName?: string;
+            /** Format: uuid */
+            payerActorId?: string;
+            paidForSomeoneElse?: boolean;
+            /** Format: int32 */
+            commissionBps?: number;
+            commissionAmount?: number;
+            subscription?: components["schemas"]["CheckoutSubscription"];
+        };
+        HoldSettleRequest: {
+            releaseAmount?: number;
+            refundAmount?: number;
+        };
+        ApiResponseHoldResponse: {
+            success?: boolean;
+            data?: components["schemas"]["HoldResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        HoldResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            checkoutSessionId?: string;
+            /** Format: uuid */
+            walletId?: string;
+            amount?: number;
+            releasedAmount?: number;
+            refundedAmount?: number;
+            remainingAmount?: number;
+            currency?: string;
+            status?: string;
+            refundable?: boolean;
+            /** Format: date-time */
+            expiresAt?: string;
+            expiryAction?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            closedAt?: string;
+        };
+        HoldAmountRequest: {
+            amount?: number;
+        };
+        ConfirmRequest: {
+            /** Format: uuid */
+            walletId?: string;
+            challengeToken?: string;
+            code?: string;
+        };
+        ApiResponseSessionResponse: {
+            success?: boolean;
+            data?: components["schemas"]["SessionResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ChallengeRequest: {
+            /** Format: uuid */
+            walletId?: string;
+        };
+        CashCollectionRequest: {
+            subjectType?: string;
+            /** Format: uuid */
+            subjectId?: string;
+            /** Format: uuid */
+            courierWalletId?: string;
+            currency?: string;
+            shares?: components["schemas"]["ShareDto"][];
+        };
+        ApiResponseCashCollectionResponse: {
+            success?: boolean;
+            data?: components["schemas"]["CashCollectionResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        CashCollectionResponse: {
+            /** Format: uuid */
+            id?: string;
+            subjectType?: string;
+            /** Format: uuid */
+            subjectId?: string;
+            /** Format: uuid */
+            courierWalletId?: string;
+            expectedAmount?: number;
+            collectedAmount?: number;
+            amountToRemit?: number;
+            currency?: string;
+            status?: string;
+            shares?: components["schemas"]["ShareDto"][];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            collectedAt?: string;
+            /** Format: date-time */
+            remittedAt?: string;
+        };
+        RemitRequest: {
+            challengeToken?: string;
+            code?: string;
+        };
+        AmountRequest: {
+            amount?: number;
+        };
+        ApprovalRequest: {
+            amount?: number;
+            /** Format: uuid */
+            payoutNumberId?: string;
+        };
+        ApiResponseApprovalResponse: {
+            success?: boolean;
+            data?: components["schemas"]["ApprovalResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ApprovalResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            agencyId?: string;
+            /** Format: uuid */
+            walletId?: string;
+            amount?: number;
+            maskedPhone?: string;
+            status?: string;
+            /** Format: uuid */
+            requestedBy?: string;
+            /** Format: date-time */
+            requestedAt?: string;
+            /** Format: uuid */
+            decidedBy?: string;
+            /** Format: date-time */
+            decidedAt?: string;
+            reason?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+        };
+        OpenDisputeRequest: {
+            subjectType?: string;
+            /** Format: uuid */
+            subjectId?: string;
+            /** @enum {string} */
+            reason?: "NOT_DELIVERED" | "DAMAGED" | "LOST" | "LATE" | "NOT_AS_DESCRIBED" | "AMOUNT_CONTESTED" | "BEHAVIOUR" | "CASH_NOT_REMITTED" | "OTHER";
+            description?: string;
+            claimedAmount?: number;
+            /** @enum {string} */
+            openerRole?: "CUSTOMER" | "MERCHANT" | "COURIER" | "AGENT";
+        };
+        ApiResponseDisputeResponse: {
+            success?: boolean;
+            data?: components["schemas"]["DisputeResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        DecisionResponse: {
+            outcome?: string;
+            refundAmount?: number;
+            chargedParty?: string;
+            motivation?: string;
+            /** Format: uuid */
+            decidedBy?: string;
+            /** Format: date-time */
+            decidedAt?: string;
+            compensationAmount?: number;
+        };
+        DisputeResponse: {
+            /** Format: uuid */
+            id?: string;
+            subjectType?: string;
+            /** Format: uuid */
+            subjectId?: string;
+            /** Format: uuid */
+            escrowId?: string;
+            escrowFrozen?: boolean;
+            reason?: string;
+            description?: string;
+            claimedAmount?: number;
+            /** Format: uuid */
+            openedBy?: string;
+            openerRole?: string;
+            status?: string;
+            escalatedFrom?: string;
+            /** Format: uuid */
+            assignedAgentId?: string;
+            appealed?: boolean;
+            /** Format: date-time */
+            dueAt?: string;
+            decision?: components["schemas"]["DecisionResponse"];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: date-time */
+            closedAt?: string;
+        };
+        TextRequest: {
+            text?: string;
+        };
+        MessageRequest: {
+            body?: string;
+            internal?: boolean;
+        };
+        ApiResponseMessageResponse: {
+            success?: boolean;
+            data?: components["schemas"]["MessageResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        MessageResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            authorId?: string;
+            authorRole?: string;
+            body?: string;
+            internal?: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        EvidenceRequest: {
+            /** @enum {string} */
+            kind?: "PHOTO" | "VIDEO" | "DOCUMENT" | "SCREENSHOT" | "CUSTODY_PROOF" | "TRACKING_HISTORY" | "SETTLEMENT_SNAPSHOT" | "OTHER";
+            /** Format: uuid */
+            fileId?: string;
+            reference?: string;
+            description?: string;
+            sha256?: string;
+        };
+        ApiResponseEvidenceResponse: {
+            success?: boolean;
+            data?: components["schemas"]["EvidenceResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        EvidenceResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            submittedBy?: string;
+            submitterRole?: string;
+            kind?: string;
+            /** Format: uuid */
+            fileId?: string;
+            reference?: string;
+            description?: string;
+            sha256?: string;
+            system?: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+        };
         ApiResponseCommercialPlanOrderResponse: {
             success?: boolean;
             data?: components["schemas"]["CommercialPlanOrderResponse"];
@@ -990,11 +3221,33 @@ export interface components {
             /** Format: uuid */
             paymentOrderId?: string;
             /** @enum {string} */
-            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED";
+            status?: "PENDING_PAYMENT" | "ACTIVE" | "FAILED" | "CANCELLED" | "EXPIRED";
             /** Format: date-time */
             createdAt?: string;
             /** Format: date-time */
             updatedAt?: string;
+        };
+        ApiResponseChallengeView: {
+            success?: boolean;
+            data?: components["schemas"]["ChallengeView"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ChallengeView: {
+            challengeToken?: string;
+            /** Format: int64 */
+            expiresInSeconds?: number;
+            codePreview?: string;
+        };
+        ApiResponseListRenewalOrderResponse: {
+            success?: boolean;
+            data?: components["schemas"]["RenewalOrderResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
         };
         ApiResponseListAutoRenewalResponse: {
             success?: boolean;
@@ -1044,6 +3297,46 @@ export interface components {
             /** Format: date-time */
             timestamp?: string;
         };
+        ApiResponseWithdrawalAvailabilityResponse: {
+            success?: boolean;
+            data?: components["schemas"]["WithdrawalAvailabilityResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        WithdrawalAvailabilityResponse: {
+            available?: boolean;
+        };
+        ApiResponseListWalletWithdrawal: {
+            success?: boolean;
+            data?: components["schemas"]["WalletWithdrawal"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        WalletWithdrawal: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            tenantId?: string;
+            /** Format: uuid */
+            walletId?: string;
+            amount?: number;
+            currency?: string;
+            operator?: string;
+            maskedPhone?: string;
+            status?: string;
+            providerReference?: string;
+            message?: string;
+            /** Format: uuid */
+            debitTransactionId?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
         ApiResponseListTransactionResponse: {
             success?: boolean;
             data?: components["schemas"]["TransactionResponse"][];
@@ -1060,6 +3353,26 @@ export interface components {
             /** Format: date-time */
             timestamp?: string;
         };
+        ApiResponseListPayoutNumberResponse: {
+            success?: boolean;
+            data?: components["schemas"]["PayoutNumberResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ApiResponseWalletHoldsResponse: {
+            success?: boolean;
+            data?: components["schemas"]["WalletHoldsResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        WalletHoldsResponse: {
+            frozenAmount?: number;
+            holds?: components["schemas"]["HoldResponse"][];
+        };
         ApiResponseBoolean: {
             success?: boolean;
             data?: boolean;
@@ -1068,9 +3381,234 @@ export interface components {
             /** Format: date-time */
             timestamp?: string;
         };
+        ApiResponseListVisibleWalletResponse: {
+            success?: boolean;
+            data?: components["schemas"]["VisibleWalletResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        VisibleWalletResponse: {
+            scope?: string;
+            /** Format: uuid */
+            agencyId?: string;
+            agencyName?: string;
+            wallet?: components["schemas"]["WalletResponse"];
+        };
+        ApiResponseReceiveCodeAnnouncementResponse: {
+            success?: boolean;
+            data?: components["schemas"]["ReceiveCodeAnnouncementResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ReceiveCodeAnnouncementResponse: {
+            /** Format: uuid */
+            walletId?: string;
+            recipientName?: string;
+            amount?: number;
+            reference?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            amountFixed?: boolean;
+        };
         ApiResponseListPaymentOrderResponse: {
             success?: boolean;
             data?: components["schemas"]["PaymentOrderResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        AchatResponse: {
+            /** Format: uuid */
+            id?: string;
+            status?: string;
+            merchantName?: string;
+            merchantAgencyName?: string;
+            items?: components["schemas"]["CheckoutItem"][];
+            amount?: number;
+            currency?: string;
+            reference?: string;
+            returnUrl?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+        };
+        ApiResponseAchatResponse: {
+            success?: boolean;
+            data?: components["schemas"]["AchatResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ApiResponseFundResponse: {
+            success?: boolean;
+            data?: components["schemas"]["FundResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        FundResponse: {
+            /** Format: uuid */
+            walletId?: string;
+            balance?: number;
+        };
+        ApiResponseViewResponse: {
+            success?: boolean;
+            data?: components["schemas"]["ViewResponse"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        SubscriptionView: {
+            organizationName?: string;
+            services?: string[];
+            billingPeriod?: string;
+        };
+        ViewResponse: {
+            /** Format: uuid */
+            id?: string;
+            status?: string;
+            merchantName?: string;
+            merchantAgencyName?: string;
+            items?: components["schemas"]["CheckoutItem"][];
+            amount?: number;
+            currency?: string;
+            reference?: string;
+            returnUrl?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            beneficiaryName?: string;
+            subscription?: components["schemas"]["SubscriptionView"];
+        };
+        ApiResponseListCashCollectionResponse: {
+            success?: boolean;
+            data?: components["schemas"]["CashCollectionResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ApiResponsePolicy: {
+            success?: boolean;
+            data?: components["schemas"]["Policy"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        Policy: {
+            /** Format: uuid */
+            agencyId?: string;
+            ceiling?: number;
+            usedLast24Hours?: number;
+            approver?: boolean;
+        };
+        ApiResponseListApprovalResponse: {
+            success?: boolean;
+            data?: components["schemas"]["ApprovalResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        AgencyLine: {
+            /** Format: uuid */
+            agencyId?: string;
+            agencyName?: string;
+            /** Format: uuid */
+            walletId?: string;
+            balance?: number;
+            frozen?: number;
+            in?: number;
+            out?: number;
+            withdrawn?: number;
+            /** Format: int64 */
+            movements?: number;
+        };
+        ApiResponseOverview: {
+            success?: boolean;
+            data?: components["schemas"]["Overview"];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        MovementLine: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            agencyId?: string;
+            agencyName?: string;
+            /** @enum {string} */
+            type?: "RECHARGE" | "PAYMENT" | "TRANSFER_IN" | "TRANSFER_OUT" | "WITHDRAWAL" | "ESCROW_HOLD" | "SETTLEMENT_CREDIT" | "ESCROW_REFUND" | "CASH_REMITTANCE" | "COMPENSATION" | "HOLD_RETURNED" | "HOLD_REFUND";
+            credit?: boolean;
+            amount?: number;
+            reference?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        Overview: {
+            /** Format: date-time */
+            from?: string;
+            /** Format: date-time */
+            to?: string;
+            agencies?: components["schemas"]["AgencyLine"][];
+            balance?: number;
+            frozen?: number;
+            in?: number;
+            out?: number;
+            withdrawn?: number;
+            movements?: components["schemas"]["MovementLine"][];
+            /** Format: int64 */
+            movementCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+        };
+        ApiResponseListDisputeResponse: {
+            success?: boolean;
+            data?: components["schemas"]["DisputeResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ApiResponseListMessageResponse: {
+            success?: boolean;
+            data?: components["schemas"]["MessageResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        ApiResponseListHistoryResponse: {
+            success?: boolean;
+            data?: components["schemas"]["HistoryResponse"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        HistoryResponse: {
+            fromStatus?: string;
+            toStatus?: string;
+            /** Format: uuid */
+            actorId?: string;
+            actorRole?: string;
+            note?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        ApiResponseListEvidenceResponse: {
+            success?: boolean;
+            data?: components["schemas"]["EvidenceResponse"][];
             message?: string;
             errorCode?: string;
             /** Format: date-time */
@@ -1084,13 +3622,25 @@ export interface components {
             /** Format: date-time */
             timestamp?: string;
         };
-        ApiResponseVoid: {
+        ApiResponseListServicePriceView: {
             success?: boolean;
-            data?: unknown;
+            data?: components["schemas"]["ServicePriceView"][];
             message?: string;
             errorCode?: string;
             /** Format: date-time */
             timestamp?: string;
+        };
+        ApiResponseListBundleDiscountView: {
+            success?: boolean;
+            data?: components["schemas"]["BundleDiscountView"][];
+            message?: string;
+            errorCode?: string;
+            /** Format: date-time */
+            timestamp?: string;
+        };
+        PlanMfaRequest: {
+            challengeToken?: string;
+            mfaCode?: string;
         };
     };
     responses: never;
@@ -1158,7 +3708,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PlanMfaRequest"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -1167,6 +3721,166 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseVoid"];
+                };
+            };
+        };
+    };
+    policy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agencyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePolicy"];
+                };
+            };
+        };
+    };
+    setPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agencyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CeilingRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseVoid"];
+                };
+            };
+        };
+    };
+    listServicePrices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListServicePriceView"];
+                };
+            };
+        };
+    };
+    applyServicePrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServicePriceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseServicePriceView"];
+                };
+            };
+        };
+    };
+    applyFreeActivation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FreeActivationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseOptionsView"];
+                };
+            };
+        };
+    };
+    listBundleDiscounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListBundleDiscountView"];
+                };
+            };
+        };
+    };
+    applyBundleDiscount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BundleDiscountRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseBundleDiscountView"];
                 };
             };
         };
@@ -1267,6 +3981,144 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseAutoRenewalResponse"];
+                };
+            };
+        };
+    };
+    refreshRenewalOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRenewalOrderResponse"];
+                };
+            };
+        };
+    };
+    refreshRenewalOrder_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRenewalOrderResponse"];
+                };
+            };
+        };
+    };
+    processAutoRenewals: {
+        parameters: {
+            query?: {
+                daysBeforeExpiry?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRenewalProcessResult"];
+                };
+            };
+        };
+    };
+    processAutoRenewals_1: {
+        parameters: {
+            query?: {
+                daysBeforeExpiry?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRenewalProcessResult"];
+                };
+            };
+        };
+    };
+    confirmWalletCheckout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WalletCheckoutConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseServiceBundleOrderResponse"];
+                };
+            };
+        };
+    };
+    requestWalletCheckout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServiceBundleQuoteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWalletCheckoutChallengeResponse"];
                 };
             };
         };
@@ -1419,6 +4271,80 @@ export interface operations {
             };
         };
     };
+    purchaseChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PurchaseRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeResponse"];
+                };
+            };
+        };
+    };
+    challengeDelete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeResponse"];
+                };
+            };
+        };
+    };
+    challengeSave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavePlanRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeResponse"];
+                };
+            };
+        };
+    };
     createWallet: {
         parameters: {
             query?: never;
@@ -1439,6 +4365,132 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseWalletResponse"];
+                };
+            };
+        };
+    };
+    listWithdrawals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListWalletWithdrawal"];
+                };
+            };
+        };
+    };
+    withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WithdrawalRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseTransactionResponse"];
+                };
+            };
+        };
+    };
+    requestWithdrawalChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WithdrawalChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentChallengeResponse"];
+                };
+            };
+        };
+    };
+    transfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseTransactionResponse"];
+                };
+            };
+        };
+    };
+    requestTransferChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentChallengeResponse"];
                 };
             };
         };
@@ -1469,6 +4521,32 @@ export interface operations {
             };
         };
     };
+    issueReceiveCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReceiveCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseReceiveCodeResponse"];
+                };
+            };
+        };
+    };
     pay: {
         parameters: {
             query?: never;
@@ -1495,6 +4573,161 @@ export interface operations {
             };
         };
     };
+    list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListPayoutNumberResponse"];
+                };
+            };
+        };
+    };
+    add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPayoutNumberRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePayoutNumberResponse"];
+                };
+            };
+        };
+    };
+    withdraw_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+                numberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayoutNumberWithdrawalRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseTransactionResponse"];
+                };
+            };
+        };
+    };
+    withdrawalChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+                numberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayoutNumberChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentChallengeResponse"];
+                };
+            };
+        };
+    };
+    verify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+                numberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyPayoutNumberRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePayoutNumberResponse"];
+                };
+            };
+        };
+    };
+    requestPaymentChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentChallengeResponse"];
+                };
+            };
+        };
+    };
     refreshRechargeOrder: {
         parameters: {
             query?: never;
@@ -1505,6 +4738,98 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWalletRechargeResponse"];
+                };
+            };
+        };
+    };
+    myWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWalletResponse"];
+                };
+            };
+        };
+    };
+    ensureMyWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateWalletRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWalletResponse"];
+                };
+            };
+        };
+    };
+    createAgencyWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agencyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWalletResponse"];
+                };
+            };
+        };
+    };
+    rechargeAgencyWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agencyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WalletRechargeRequest"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -1613,6 +4938,1036 @@ export interface operations {
             };
         };
     };
+    refresh_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseIssueResponse"];
+                };
+            };
+        };
+    };
+    payer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PayerRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaiementResponse"];
+                };
+            };
+        };
+    };
+    getEscrowBySubject: {
+        parameters: {
+            query: {
+                subjectType: string;
+                subjectId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    hold: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EscrowHoldRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    unfreeze: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                escrowId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    release: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                escrowId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    refund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                escrowId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    freeze: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                escrowId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                escrowId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    requestHoldChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EscrowHoldRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeResponse"];
+                };
+            };
+        };
+    };
+    compensate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompensationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCompensationResponse"];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCreatedResponse"];
+                };
+            };
+        };
+    };
+    settle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HoldSettleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseHoldResponse"];
+                };
+            };
+        };
+    };
+    release_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["HoldAmountRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseHoldResponse"];
+                };
+            };
+        };
+    };
+    refund_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["HoldAmountRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseHoldResponse"];
+                };
+            };
+        };
+    };
+    confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseSessionResponse"];
+                };
+            };
+        };
+    };
+    challenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeResponse"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseSessionResponse"];
+                };
+            };
+        };
+    };
+    expect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CashCollectionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCashCollectionResponse"];
+                };
+            };
+        };
+    };
+    remit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemitRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCashCollectionResponse"];
+                };
+            };
+        };
+    };
+    requestRemitChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeResponse"];
+                };
+            };
+        };
+    };
+    correct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AmountRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCashCollectionResponse"];
+                };
+            };
+        };
+    };
+    declareCollected: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AmountRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCashCollectionResponse"];
+                };
+            };
+        };
+    };
+    cancel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCashCollectionResponse"];
+                };
+            };
+        };
+    };
+    request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agencyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseApprovalResponse"];
+                };
+            };
+        };
+    };
+    decide_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseApprovalResponse"];
+                };
+            };
+        };
+    };
+    forSubject: {
+        parameters: {
+            query: {
+                subjectType: string;
+                subjectId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListDisputeResponse"];
+                };
+            };
+        };
+    };
+    open: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenDisputeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    withdraw_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    take: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    requestInformation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["TextRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    messages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListMessageResponse"];
+                };
+            };
+        };
+    };
+    postMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseMessageResponse"];
+                };
+            };
+        };
+    };
+    mediation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    evidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListEvidenceResponse"];
+                };
+            };
+        };
+    };
+    addEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEvidenceResponse"];
+                };
+            };
+        };
+    };
+    decide_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    close: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    appeal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
+    confirmWalletCheckout_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                planCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WalletCheckoutConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCommercialPlanOrderResponse"];
+                };
+            };
+        };
+    };
+    requestWalletCheckout_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                planCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CommercialPlanQuoteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWalletCheckoutChallengeResponse"];
+                };
+            };
+        };
+    };
     quote_2: {
         parameters: {
             query?: never;
@@ -1665,7 +6020,7 @@ export interface operations {
             };
         };
     };
-    refresh_2: {
+    refresh_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1683,6 +6038,168 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseCommercialPlanOrderResponse"];
+                };
+            };
+        };
+    };
+    challengeServicePrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServicePriceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeView"];
+                };
+            };
+        };
+    };
+    challengeFreeActivation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FreeActivationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeView"];
+                };
+            };
+        };
+    };
+    challengeBundleDiscount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BundleDiscountRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseChallengeView"];
+                };
+            };
+        };
+    };
+    getRenewalOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRenewalOrderResponse"];
+                };
+            };
+        };
+    };
+    getRenewalOrder_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRenewalOrderResponse"];
+                };
+            };
+        };
+    };
+    listRenewalOrders: {
+        parameters: {
+            query?: {
+                organizationId?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListRenewalOrderResponse"];
+                };
+            };
+        };
+    };
+    listRenewalOrders_1: {
+        parameters: {
+            query?: {
+                organizationId?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListRenewalOrderResponse"];
                 };
             };
         };
@@ -1837,6 +6354,26 @@ export interface operations {
             };
         };
     };
+    withdrawalAvailability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWithdrawalAvailabilityResponse"];
+                };
+            };
+        };
+    };
     getWallet: {
         parameters: {
             query?: never;
@@ -1905,6 +6442,28 @@ export interface operations {
             };
         };
     };
+    list_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWalletHoldsResponse"];
+                };
+            };
+        };
+    };
     canOperate: {
         parameters: {
             query: {
@@ -1925,6 +6484,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseBoolean"];
+                };
+            };
+        };
+    };
+    visibleWallets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListVisibleWalletResponse"];
                 };
             };
         };
@@ -1973,6 +6552,28 @@ export interface operations {
             };
         };
     };
+    readReceiveCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseReceiveCodeAnnouncementResponse"];
+                };
+            };
+        };
+    };
     get_1: {
         parameters: {
             query?: never;
@@ -1995,7 +6596,337 @@ export interface operations {
             };
         };
     };
+    view: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseAchatResponse"];
+                };
+            };
+        };
+    };
+    qr: {
+        parameters: {
+            query?: {
+                size?: number;
+            };
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                };
+            };
+        };
+    };
+    getEscrow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                escrowId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEscrowResponse"];
+                };
+            };
+        };
+    };
+    compensationFund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseFundResponse"];
+                };
+            };
+        };
+    };
+    get_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseSessionResponse"];
+                };
+            };
+        };
+    };
+    view_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseViewResponse"];
+                };
+            };
+        };
+    };
+    hold_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseHoldResponse"];
+                };
+            };
+        };
+    };
+    getCollection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCashCollectionResponse"];
+                };
+            };
+        };
+    };
+    outstanding: {
+        parameters: {
+            query: {
+                courierWalletId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListCashCollectionResponse"];
+                };
+            };
+        };
+    };
+    requests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListApprovalResponse"];
+                };
+            };
+        };
+    };
+    overview: {
+        parameters: {
+            query?: {
+                agencyIds?: string[];
+                from?: string;
+                to?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseOverview"];
+                };
+            };
+        };
+    };
+    get_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDisputeResponse"];
+                };
+            };
+        };
+    };
     history_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                disputeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListHistoryResponse"];
+                };
+            };
+        };
+    };
+    queue: {
+        parameters: {
+            query?: {
+                status?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListDisputeResponse"];
+                };
+            };
+        };
+    };
+    mine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListDisputeResponse"];
+                };
+            };
+        };
+    };
+    history_3: {
         parameters: {
             query?: {
                 limit?: number;
@@ -2017,7 +6948,7 @@ export interface operations {
             };
         };
     };
-    get_2: {
+    get_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -2035,6 +6966,49 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseCommercialPlanOrderResponse"];
+                };
+            };
+        };
+    };
+    getOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseOptionsView"];
+                };
+            };
+        };
+    };
+    remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                walletId: string;
+                numberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseVoid"];
                 };
             };
         };
