@@ -747,6 +747,66 @@ const fr = {
     invalidBody:
       "Ce lien ne porte pas de code de réception valable. Demandez un nouveau code au bénéficiaire.",
   },
+  /** Plans d'application et packages : le catalogue commun à toute la plateforme. */
+  offers: {
+    retry: "Réessayer",
+    intro: "Une souscription vaut pour toute l'organisation. Son portefeuille paie.",
+    packages: "Packages",
+    packagesHint: "Plusieurs applications en une seule souscription. Ce qui reste payé sur vos plans actuels est déduit.",
+    perMonth: "/ mois",
+    perYear: "/ an",
+    perDays: (n: number) => `/ ${n} jours`,
+    free: "Gratuit",
+    limit: (key: string, n: string) => `${key} : ${n} au plus`,
+    requests: (n: string) => `${n} requêtes par jour`,
+    seeAll: (n: number) => `Voir les ${n} droits`,
+    seeLess: "Réduire",
+    cheaper: (amount: string) => `${amount} de moins que séparément`,
+    actions: {
+      buy: "Souscrire",
+      renew: "Payer la période suivante",
+      change: "Passer à ce plan",
+      current: "Plan en cours",
+      packaged: "Inclus dans votre package",
+    },
+    tryFree: (n: number) => `Essayer ${n} jours gratuitement`,
+    trialOpened: (n: number) => `Essai ouvert pour ${n} jours`,
+    price: "Prix",
+    deducted: "Déjà payé, déduit",
+    due: "À payer maintenant",
+    balance: "Portefeuille de l'organisation",
+    later: (date: string, amount: string) =>
+      `Ce changement prend effet le ${date}, à la fin de ce qui est déjà payé. ${amount} seront débités à ce moment-là.`,
+    automatic: "Renouveler automatiquement",
+    automaticHint:
+      "Le portefeuille sera débité à chaque échéance. Vous êtes prévenu 7 jours et 1 jour avant, et vous pouvez arrêter quand vous voulez.",
+    missing: (amount: string) => `Il manque ${amount} sur le portefeuille de l'organisation.`,
+    fund: "Recharger ou transférer",
+    computing: "Calcul du prix…",
+    codeSent: (amount: string) => `Un code vous a été envoyé pour confirmer le débit de ${amount}.`,
+    codeLabel: "Code reçu",
+    testCode: "Environnement de test :",
+    pay: (amount: string) => `Payer ${amount}`,
+    confirm: "Confirmer",
+    back: "Retour",
+    done: (name: string) => `C'est fait : ${name}`,
+    status: {
+      trial: (date: string) => `Essai jusqu'au ${date}.`,
+      grace: (date: string, last: string) => `Échu le ${date}. L'accès reste ouvert jusqu'au ${last} : payez avant.`,
+      cancelled: (date: string) => `Annulé : accès jusqu'au ${date}.`,
+      automatic: (date: string) => `Renouvelé automatiquement le ${date}.`,
+      paid: (date: string) => `Payé jusqu'au ${date}.`,
+      next: (name: string) => `Ensuite : ${name}.`,
+    },
+    stopAutomatic: "Arrêter le renouvellement automatique",
+    automaticCode: (amount: string) =>
+      `Un code vous a été envoyé. En le saisissant, vous autorisez un débit de ${amount} à chaque échéance, sans nouveau code.`,
+    cancel: "Annuler le plan",
+    cancelConfirm: (date: string) =>
+      `L'accès reste ouvert jusqu'au ${date}, sans remboursement. Vos données restent.`,
+    cancelNow: "L'accès se ferme tout de suite. Vos données restent.",
+    keep: "Garder mon plan",
+  },
   // __INSERT_POINT__
 };
 
