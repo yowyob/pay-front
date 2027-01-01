@@ -1,7 +1,6 @@
 "use client";
 
 import { ConsoleHeader } from "@/components/layout/console-header";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
     Card,
@@ -23,7 +22,7 @@ import { useAuthWizardStore } from "@/stores/auth-wizard-store";
 import type { components } from "@/types/schemas-auth";
 import { Building2, Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 type DiscoverLoginContextsResponse =
@@ -35,7 +34,6 @@ type OrgOption = {
   organizationCode?: string;
   displayName?: string;
   longName?: string;
-  services?: string[];
   contextId?: string;
   selectionToken?: string;
 };
@@ -48,19 +46,11 @@ function mapMembershipsToOrgs(
   for (const membership of memberships) {
     if (!membership.organizationId) continue;
 
-    const existing = grouped.get(membership.organizationId);
-    const badges = [
-      ...(existing?.services ?? []),
-      membership.roleName,
-      ...(membership.permissions ?? []),
-    ].filter((value): value is string => Boolean(value));
-
     grouped.set(membership.organizationId, {
       organizationId: membership.organizationId,
       organizationCode: membership.organizationCode,
       displayName: membership.organizationName,
       longName: membership.organizationName,
-      services: [...new Set(badges)],
     });
   }
 
@@ -102,8 +92,19 @@ function OrganizationsPageContent() {
   const [loading, setLoading] = useState(true);
   const [selecting, setSelecting] = useState<string | null>(null);
   const [orgs, setOrgs] = useState<OrgOption[]>([]);
+  // L'effet se relance quand la découverte arrive : sans ce repère, deux entrées, donc deux codes.
+  const entered = useRef(false);
 
   useEffect(() => {
+    /** Une seule organisation : on y entre. Vrai tant que la page doit rester en attente. */
+    async function show(found: OrgOption[]): Promise<boolean> {
+      setOrgs(found);
+      if (new Set(found.map((org) => org.organizationId)).size !== 1) return false;
+      if (entered.current) return true;
+      entered.current = true;
+      return handleSelect(found[0]);
+    }
+
     function mapContextOrganizations(
       data: DiscoverLoginContextsResponse,
       contextId: string,
@@ -118,7 +119,6 @@ function OrganizationsPageContent() {
           organizationCode: org.organizationCode,
           displayName: org.displayName,
           longName: org.longName,
-          services: org.services,
           contextId,
           selectionToken: data.selectionToken,
         }));
@@ -175,18 +175,19 @@ function OrganizationsPageContent() {
     }
 
     async function loadOrganizations() {
+      let waiting = false;
       try {
         // Après connexion, discover-contexts est la source fiable (contextId + selectionToken).
         const discovered = await loadFromDiscoverContexts();
         if (discovered) {
-          setOrgs(discovered);
+          waiting = await show(discovered);
           return;
         }
 
         try {
           const fromMemberships = await loadFromMemberships();
           if (fromMemberships) {
-            setOrgs(fromMemberships);
+            waiting = await show(fromMemberships);
             return;
           }
         } catch {
@@ -205,7 +206,7 @@ function OrganizationsPageContent() {
           error instanceof Error ? error.message : t.organizations.loadGenericError,
         );
       } finally {
-        setLoading(false);
+        if (!waiting) setLoading(false);
       }
     }
 
@@ -276,7 +277,8 @@ function OrganizationsPageContent() {
     };
   }
 
-  async function handleSelect(org: OrgOption) {
+  /** Entre dans l'organisation. Vrai si la page est en train de changer. */
+  async function handleSelect(org: OrgOption): Promise<boolean> {
     setSelecting(org.organizationId);
     try {
       // Ordre voulu par le noyau : tenant, puis organisation, puis UN select-context, puis le MFA.
@@ -303,7 +305,7 @@ function OrganizationsPageContent() {
         toast.success(t.auth.mfaCodeSent);
         // La session confirmée par le code sera déjà scopée à cette organisation : on ira à la console.
         hardNavigate(`${buildMfaPath(returnTo)}&next=console`);
-        return;
+        return true;
       }
       if (!session?.accessToken && !session?.sessionToken) {
         throw new Error(t.auth.invalidLoginResponse);
@@ -311,10 +313,12 @@ function OrganizationsPageContent() {
       clearSensitive();
       toast.success(t.organizations.selected);
       hardNavigate(consolePath(returnTo));
+      return true;
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : t.organizations.selectError,
       );
+      return false;
     } finally {
       setSelecting(null);
     }
@@ -366,14 +370,7 @@ function OrganizationsPageContent() {
                 </div>
                 <CardDescription>{org.organizationCode}</CardDescription>
               </CardHeader>
-              <CardContent className="yypay:mt-auto yypay:space-y-4">
-                <div className="yypay:flex yypay:flex-wrap yypay:gap-2">
-                  {(org.services ?? []).map((service) => (
-                    <Badge key={service} variant="secondary">
-                      {service}
-                    </Badge>
-                  ))}
-                </div>
+              <CardContent className="yypay:mt-auto">
                 <Button
                   className="yypay:w-full"
                   onClick={() => handleSelect(org)}

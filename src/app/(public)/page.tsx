@@ -1,6 +1,7 @@
 "use client";
 
 import { SiteHeader } from "@/components/layout/site-header";
+import { PublicOffers } from "@/components/plans/application-plans";
 import { PlansPricingSection } from "@/components/plans/plans-pricing-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { useLocale } from "@/i18n/locale-provider";
 import { withBasePath } from "@/lib/base-path";
 import { bffGet } from "@/lib/bff-client";
 import type { BillingPeriod } from "@/lib/commercial-plan-display";
+import { EMPTY_CATALOG, type OfferCatalog } from "@/lib/offer-terms";
 import type { components } from "@/types/schemas-payment";
 import {
   Building2,
@@ -37,6 +39,10 @@ const STEP_ICONS: LucideIcon[] = [Lock, Building2, CreditCard, ShoppingCart];
 const FEATURE_ICONS: LucideIcon[] = [Wallet, Search, Tag, ShieldCheck];
 const TRUST_ICONS: LucideIcon[] = [KeyRound, Lock, ShieldCheck];
 
+function signIn() {
+  globalThis.location.assign(withBasePath("/login"));
+}
+
 export default function LandingPage() {
   const { t } = useLocale();
   const steps = t.landing.steps;
@@ -48,6 +54,7 @@ export default function LandingPage() {
   ];
   const [plans, setPlans] = useState<CommercialPlanResponse[]>([]);
   const [loadingPlans, setLoadingPlans] = useState(true);
+  const [offers, setOffers] = useState<OfferCatalog>(EMPTY_CATALOG);
   const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("MONTHLY");
   const { quotes, loading: quotesLoading } = useCommercialPlanQuotes(
     plans,
@@ -55,8 +62,15 @@ export default function LandingPage() {
   );
 
   useEffect(() => {
-    bffGet<CommercialPlanResponse[]>("/api/plans")
-      .then((data) => setPlans(Array.isArray(data) ? data : []))
+    // Les plans par application d'abord ; l'ancienne grille seulement tant qu'aucun ne se vend.
+    bffGet<Partial<OfferCatalog>>("/api/plans/offers/catalog")
+      .catch((): Partial<OfferCatalog> => ({}))
+      .then((found) => {
+        const catalog = { ...EMPTY_CATALOG, ...found };
+        setOffers(catalog);
+        if (catalog.plans.length > 0) return;
+        return bffGet<CommercialPlanResponse[]>("/api/plans").then((data) => setPlans(Array.isArray(data) ? data : []));
+      })
       .catch(() => setPlans([]))
       .finally(() => setLoadingPlans(false));
   }, []);
@@ -186,18 +200,25 @@ export default function LandingPage() {
           className="yypay:border-t yypay:border-border yypay:bg-muted/30 yypay:py-16 yypay:sm:py-20"
         >
           <div className="yypay:mx-auto yypay:max-w-7xl yypay:px-4 yypay:sm:px-6">
-            <PlansPricingSection
-              plans={plans}
-              loading={loadingPlans}
-              quotes={quotes}
-              quotesLoading={quotesLoading}
-              billingPeriod={billingPeriod}
-              onBillingPeriodChange={setBillingPeriod}
-              getCtaLabel={() => t.landing.getStarted}
-              onSelectPlan={() => {
-                globalThis.location.assign(withBasePath("/login"));
-              }}
-            />
+            {offers.plans.length > 0 ? (
+              <>
+                <h2 className="yypay:text-center yypay:text-2xl yypay:font-bold yypay:text-foreground yypay:sm:text-4xl">
+                  {t.plans.section.title}
+                </h2>
+                <PublicOffers catalog={offers} onSelect={signIn} />
+              </>
+            ) : (
+              <PlansPricingSection
+                plans={plans}
+                loading={loadingPlans}
+                quotes={quotes}
+                quotesLoading={quotesLoading}
+                billingPeriod={billingPeriod}
+                onBillingPeriodChange={setBillingPeriod}
+                getCtaLabel={() => t.landing.getStarted}
+                onSelectPlan={signIn}
+              />
+            )}
           </div>
         </section>
       </main>

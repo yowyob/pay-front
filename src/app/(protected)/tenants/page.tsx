@@ -171,8 +171,7 @@ function TenantsPageContent() {
             {t.tenants.title}
           </h1>
           <p className="yypay:mt-2 yypay:text-muted-foreground">
-            {t.tenants.descriptionPrefix} <code>X-Tenant-Id</code>{" "}
-            {t.tenants.descriptionSuffix}
+            {t.tenants.description}
           </p>
         </div>
 
@@ -205,9 +204,6 @@ function TenantsPageContent() {
                     <CardTitle className="yypay:text-lg">{tenant.label}</CardTitle>
                   </div>
                 </div>
-                <CardDescription className="yypay:break-all">
-                  {tenant.tenantId}
-                </CardDescription>
               </CardHeader>
               <CardContent className="yypay:mt-auto yypay:space-y-4">
                 <div className="yypay:flex yypay:flex-wrap yypay:gap-2">
