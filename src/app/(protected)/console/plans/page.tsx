@@ -1,7 +1,6 @@
 "use client";
 
 import { useConsoleData } from "@/components/console/console-data-provider";
-import { PlansGrid } from "@/components/console/plans-grid";
 import { ApplicationPlans } from "@/components/plans/application-plans";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -12,7 +11,6 @@ import { useCallback, useEffect, useState } from "react";
 
 type Offers = { catalog: OfferCatalog; subscriptions: OfferSubscription[] };
 
-/** Le noyau sert les deux systèmes : tant qu'aucun plan d'application ne se vend, l'ancienne grille reste. */
 async function loadOffers(): Promise<Offers> {
   const [catalog, subscriptions] = await Promise.all([
     bffGet<Partial<OfferCatalog>>("/api/plans/offers/catalog"),
@@ -59,7 +57,9 @@ export default function PlansPage() {
           <Button variant="outline" onClick={() => void load()}>{t.offers.retry}</Button>
         </div>
       )}
-      {offers && offers.catalog.plans.length === 0 && <PlansGrid refreshKey={refreshKey} />}
+      {offers && offers.catalog.plans.length === 0 && (
+        <p className="yypay:text-muted-foreground">{t.plans.section.empty}</p>
+      )}
       {offers && offers.catalog.plans.length > 0 && (
         <ApplicationPlans
           catalog={offers.catalog}

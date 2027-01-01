@@ -49,12 +49,12 @@ Si le frontend est servi depuis `https://kernel-core.yowyob.com/pay` (plutôt qu
 1. **Landing** (`/`) - présentation, ancres Documentation / Tarifs
 2. **Login** (`/login`) - identifiants → MFA email → cookie httpOnly posé par le BFF
 3. **Organisations** (`/organizations`) - `POST /api/auth/discover-contexts` (pose le cookie `tenantId`) puis `select-context`, cookie `organizationId`
-4. **Console** (`/console`) - wallet, transactions, plans, panier
-5. **Paiement** - via wallet (`purchase` par plan), MYCOOLPAY plans commerciaux (`commercial-plans/{planCode}/checkout` + devis serveur), ou recharge wallet provider (`recharge` + `recharge-orders/refresh`)
+4. **Console** (`/console`) - wallet, transactions, plans
+5. **Paiement** - un plan se paie avec le portefeuille de l'organisation (`/api/plans/offers/{code}/purchase`, confirmé par un code) ; le portefeuille se recharge par MYCOOLPAY (`recharge` + `recharge-orders/refresh`)
 
 Le mot de passe n'est **jamais** stocké en cookie : il reste en mémoire (Zustand) uniquement pendant la sélection d'organisation.
 
-Règle sécurité : le front **ne fournit jamais le montant** pour MYCOOLPAY - il choisit le `planCode`, la période (`MONTHLY`/`YEARLY`) et les add-ons ; le Kernel calcule le prix via `POST /api/commercial-plans/{planCode}/quote`. La recharge wallet suit le même principe : montant saisi pour la recharge provider, crédit effectif après `POST /api/payments/wallets/recharge-orders/{orderId}/refresh`.
+Règle sécurité : le front **ne fournit jamais le montant** d'un plan, le Kernel le fixe. La recharge wallet suit le même principe : montant saisi pour la recharge provider, crédit effectif après `POST /api/payments/wallets/recharge-orders/{orderId}/refresh`.
 
 ## Commandes
 
@@ -93,12 +93,7 @@ npm run lint
 
 | Méthode | Route                                                     | Opération                     |
 | ------- | --------------------------------------------------------- | ----------------------------- |
-| GET     | `/api/plans`                                              | listPlans                     |
-| GET     | `/api/plans/subscriptions`                                | mySubscriptions               |
-| GET     | `/api/plans/{code}`                                       | getPlan                       |
-| PUT     | `/api/plans/{code}`                                       | savePlan                      |
-| DELETE  | `/api/plans/{code}`                                       | deletePlan                    |
-| POST    | `/api/plans/{code}/purchase`                              | purchase                      |
+| *       | `/api/plans/offers/[...path]`                             | relais limité vers `/api/plans/…` |
 | POST    | `/api/payments/wallets`                                   | createWallet                  |
 | GET     | `/api/payments/wallets/owner/{ownerId}`                   | getWalletByOwner              |
 | GET     | `/api/payments/wallets/{walletId}`                        | getWallet                     |
@@ -113,31 +108,6 @@ npm run lint
 | POST    | `/api/payments/orders`                                    | initiate                      |
 | GET     | `/api/payments/orders/{id}`                               | get                           |
 | POST    | `/api/payments/orders/{id}/refresh`                       | refresh                       |
-
-## Endpoints BFF - service bundles
-
-| Méthode | Route                                           | Opération                            |
-| ------- | ----------------------------------------------- | ------------------------------------ |
-| GET     | `/api/service-pricing`                          | catalogue prix serveur               |
-| POST    | `/api/service-bundles/quote`                    | devis (montant calculé serveur)      |
-| POST    | `/api/service-bundles/checkout`                 | lancer checkout MYCOOLPAY/STRIPE     |
-| GET     | `/api/service-bundles/orders`                   | historique bundles                   |
-| GET     | `/api/service-bundles/orders/{orderId}`         | détail commande bundle               |
-| POST    | `/api/service-bundles/orders/{orderId}/refresh` | rafraîchir statut + activer services |
-
-Le checkout bundle injecte côté BFF : `clientId`, `payerReference`, `organizationId` (cookie).
-
-## Endpoints BFF - commercial plans
-
-| Méthode | Route                                            | Opération                               |
-| ------- | ------------------------------------------------ | --------------------------------------- |
-| POST    | `/api/commercial-plans/{planCode}/quote`         | devis plan commercial (montant serveur) |
-| POST    | `/api/commercial-plans/{planCode}/checkout`      | lancer checkout MYCOOLPAY/STRIPE        |
-| GET     | `/api/commercial-plans/orders`                   | historique commandes plans              |
-| GET     | `/api/commercial-plans/orders/{orderId}`         | détail commande plan                    |
-| POST    | `/api/commercial-plans/orders/{orderId}/refresh` | rafraîchir statut + activer plan        |
-
-Le checkout plan commercial injecte côté BFF : `clientId`, `payerReference`, `organizationId` (cookie).
 
 La recharge wallet injecte côté BFF : `clientId`, `payerReference`, `currency` (défaut `XAF`).
 
@@ -169,11 +139,10 @@ src/app/
 src/components/
   layout/                 # SiteHeader, ConsoleHeader
   auth/                   # Formulaires login (inline dans pages)
-  console/                # WalletCard, TransactionList, PlansGrid
-  cart/                   # CartSheet
+  console/                # WalletCard, TransactionList
+  plans/                  # Plans d'application et packages
   ui/                     # Composants shadcn-style
 src/stores/
-  cart-store.ts           # Panier Zustand (plans)
   auth-wizard-store.ts    # Credentials temporaires org picker
 src/lib/
   session-cookies.ts      # Gestion cookies httpOnly

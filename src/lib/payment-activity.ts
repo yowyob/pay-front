@@ -4,17 +4,11 @@ import type { components } from "@/types/schemas-payment";
 type TransactionResponse = components["schemas"]["TransactionResponse"];
 type WalletRechargeResponse = components["schemas"]["WalletRechargeResponse"];
 type PaymentOrderResponse = components["schemas"]["PaymentOrderResponse"];
-type CommercialPlanOrderResponse =
-  components["schemas"]["CommercialPlanOrderResponse"];
-type ServiceBundleOrderResponse =
-  components["schemas"]["ServiceBundleOrderResponse"];
 
 export type PaymentActivitySource =
   | "wallet"
   | "recharge_order"
-  | "payment_order"
-  | "plan_order"
-  | "bundle_order";
+  | "payment_order";
 
 export type PaymentActivityItem = {
   id: string;
@@ -27,8 +21,6 @@ export type PaymentActivityItem = {
   detail?: string;
   /** Détail traduit à l'affichage (les libellés étaient écrits en français en dur). */
   detailKey?: ActivityDetailKey;
-  /** Plan ou pack réglé par débit du portefeuille (sans ordre de paiement mobile money). */
-  paidFromWallet?: boolean;
   /**
    * Nom de l'autre partie d'un transfert. Absent sur les mouvements sans contrepartie interne,
    * et sur les transferts antérieurs à la colonne du noyau qui la retient.
@@ -37,7 +29,7 @@ export type PaymentActivityItem = {
   createdAt?: string;
 };
 
-type ActivityDetailKey = "rechargeCredited" | "mobileMoney" | "paidFromWallet";
+type ActivityDetailKey = "rechargeCredited" | "mobileMoney";
 
 const SUCCESS_STATUSES = new Set([
   "SUCCESS",
@@ -88,8 +80,6 @@ export function getActivityDirection(item: PaymentActivityItem): ActivityDirecti
     case "recharge_order":
       return "in";
     case "payment_order":
-    case "plan_order":
-    case "bundle_order":
       return "out";
     case "wallet": {
       const normalized = item.type?.trim().toUpperCase() ?? "";
@@ -113,7 +103,7 @@ const WALLET_BALANCE_SOURCES = new Set<PaymentActivitySource>(["wallet", "rechar
 export function getActivitySignedAmount(item: PaymentActivityItem): number {
   if (
     item.amount == null ||
-    !(WALLET_BALANCE_SOURCES.has(item.source) || item.paidFromWallet) ||
+    !WALLET_BALANCE_SOURCES.has(item.source) ||
     getActivityStatusGroup(item.status) !== "success"
   ) {
     return 0;
@@ -194,12 +184,6 @@ export function formatActivityType(item: PaymentActivityItem, t: Messages): stri
       return t.transactionList.types.rechargeWallet;
     case "payment_order":
       return t.transactionList.types.payment(humanizeCode(item.type));
-    case "plan_order":
-      return t.transactionList.types.plan(
-        humanizeCode(item.type.startsWith("PLAN_") ? item.type.slice(5) : item.type),
-      );
-    case "bundle_order":
-      return t.transactionList.types.bundleServices;
     default: {
       const exhaustive: never = item.source;
       return exhaustive;
@@ -292,8 +276,6 @@ export function sortActivityItems(items: PaymentActivityItem[]): PaymentActivity
  */
 const ORDER_MOVEMENT_REFERENCES: { reference: string; itemPrefix: string }[] = [
   { reference: "wallet-recharge:", itemPrefix: "recharge-" },
-  { reference: "commercial-plan:", itemPrefix: "plan-" },
-  { reference: "service-bundle:", itemPrefix: "bundle-" },
 ];
 
 /**
@@ -378,67 +360,6 @@ export function fromPaymentOrder(
     currency: order.currency,
     reference: order.providerReference ?? order.id,
     detail: providerLabel || undefined,
-    createdAt: order.createdAt ?? order.updatedAt,
-  };
-}
-
-/** Active sans ordre de paiement : la commande a été réglée par débit du portefeuille. */
-function paidFromWallet(order: { paymentOrderId?: string; status?: string }): boolean {
-  return !order.paymentOrderId && order.status === "ACTIVE";
-}
-
-export function fromCommercialPlanOrder(
-  order: CommercialPlanOrderResponse,
-  organizationId?: string,
-): PaymentActivityItem | null {
-  if (!order.id) {
-    return null;
-  }
-  if (organizationId && order.organizationId && order.organizationId !== organizationId) {
-    return null;
-  }
-
-  const addOns = order.addOnCodes?.length
-    ? `Add-ons: ${order.addOnCodes.join(", ")}`
-    : undefined;
-
-  return {
-    id: `plan-${order.id}`,
-    source: "plan_order",
-    type: order.planCode ? `PLAN_${order.planCode}` : "PLAN",
-    status: order.status ?? "UNKNOWN",
-    amount: order.amount,
-    currency: order.currency,
-    reference: order.paymentOrderId ?? order.id,
-    detail: addOns,
-    ...(paidFromWallet(order) ? { paidFromWallet: true, detailKey: "paidFromWallet" as const } : {}),
-    createdAt: order.createdAt ?? order.updatedAt,
-  };
-}
-
-export function fromServiceBundleOrder(
-  order: ServiceBundleOrderResponse,
-  organizationId?: string,
-): PaymentActivityItem | null {
-  if (!order.id) {
-    return null;
-  }
-  if (organizationId && order.organizationId && order.organizationId !== organizationId) {
-    return null;
-  }
-
-  return {
-    id: `bundle-${order.id}`,
-    source: "bundle_order",
-    type: "SERVICE_BUNDLE",
-    status: order.status ?? "UNKNOWN",
-    amount: order.amount,
-    currency: order.currency,
-    reference: order.paymentOrderId ?? order.id,
-    ...(paidFromWallet(order) ? { paidFromWallet: true, detailKey: "paidFromWallet" as const } : {}),
-    detail: order.services?.length
-      ? order.services.join(", ")
-      : undefined,
     createdAt: order.createdAt ?? order.updatedAt,
   };
 }

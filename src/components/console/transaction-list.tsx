@@ -40,9 +40,7 @@ import {
     ChevronLeft,
     ChevronRight,
     CreditCard,
-    Package,
     Search,
-    Tag,
     Wallet,
     type LucideIcon,
 } from "lucide-react";
@@ -63,8 +61,6 @@ const SOURCE_ICONS: Record<PaymentActivitySource, LucideIcon> = {
   wallet: Wallet,
   recharge_order: ArrowDownToLine,
   payment_order: CreditCard,
-  plan_order: Tag,
-  bundle_order: Package,
 };
 
 function formatActivityDate(createdAt: string | undefined, intlTag: string) {
