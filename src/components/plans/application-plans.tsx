@@ -29,6 +29,7 @@ import {
   type OfferPlan,
   type OfferSubscription,
 } from "@/lib/offer-terms";
+import { permissionLabel } from "@/lib/permission-labels";
 import { cn } from "@/lib/utils";
 import { Check, Loader2, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -48,6 +49,7 @@ function useFormats() {
   const tag = toIntlTag(locale);
   return {
     t: t.offers,
+    locale,
     money: (value: number) => `${value.toLocaleString(tag)} XAF`,
     count: (value: number) => value.toLocaleString(tag),
     day: (iso: string) =>
@@ -168,14 +170,7 @@ export function ApplicationPlans({
                     </Button>
                   }
                 >
-                  {offer.planCodes.map((code) => {
-                    const plan = catalog.plans.find((one) => one.code === code);
-                    return (
-                      <Included key={code}>
-                        {plan ? `${plan.applicationName ?? plan.applicationClientId} · ${plan.name}` : code}
-                      </Included>
-                    );
-                  })}
+                  <PackagedPlans codes={offer.planCodes} plans={catalog.plans} />
                 </OfferCard>
               );
             })}
@@ -265,10 +260,10 @@ function PlanCard({
   onOrder: () => void;
   onTry?: () => Promise<void>;
 }) {
-  const { t, count } = useFormats();
+  const { t, count, locale } = useFormats();
   const [all, setAll] = useState(false);
   const [busy, setBusy] = useState(false);
-  const permissions = plan.permissions.map((code) => names[code] ?? code).sort((a, b) => a.localeCompare(b));
+  const permissions = plan.permissions.map((code) => permissionLabel(code, locale, names[code])).sort((a, b) => a.localeCompare(b));
   return (
     <OfferCard
       name={plan.name}
@@ -323,6 +318,58 @@ function PlanCard({
       )}
     </OfferCard>
   );
+}
+
+/** Les mêmes offres pour un visiteur : les lire ne demande aucun compte, les prendre demande une connexion. */
+export function PublicOffers({ catalog, onSelect }: { catalog: OfferCatalog; onSelect: () => void }) {
+  const { t } = useFormats();
+  const grid = "yypay:grid yypay:gap-4 yypay:sm:grid-cols-2 yypay:xl:grid-cols-3";
+  return (
+    <div className="yypay:mt-10 yypay:space-y-10">
+      {applicationsOf(catalog).map((application) => (
+        <section key={application.clientId} aria-label={application.name} className="yypay:space-y-3">
+          <h3 className="yypay:text-lg yypay:font-semibold yypay:text-foreground">{application.name}</h3>
+          <ul className={grid}>
+            {application.plans.map((plan) => (
+              <PlanCard key={plan.code} plan={plan} names={catalog.permissionNames} action="buy" onOrder={onSelect} />
+            ))}
+          </ul>
+        </section>
+      ))}
+      {catalog.packages.length > 0 && (
+        <section aria-label={t.packages} className="yypay:space-y-3">
+          <h3 className="yypay:text-lg yypay:font-semibold yypay:text-foreground">{t.packages}</h3>
+          <p className="yypay:text-sm yypay:text-muted-foreground">{t.packagesHint}</p>
+          <ul className={grid}>
+            {catalog.packages.map((offer) => (
+              <OfferCard
+                key={offer.code}
+                name={offer.name}
+                description={offer.description}
+                price={offer.price}
+                periodDays={offer.periodDays}
+                current={false}
+                footer={<Button onClick={onSelect}>{t.actions.buy}</Button>}
+              >
+                <PackagedPlans codes={offer.planCodes} plans={catalog.plans} />
+              </OfferCard>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function PackagedPlans({ codes, plans }: { codes: string[]; plans: OfferPlan[] }) {
+  return codes.map((code) => {
+    const plan = plans.find((one) => one.code === code);
+    return (
+      <Included key={code}>
+        {plan ? `${plan.applicationName ?? plan.applicationClientId} · ${plan.name}` : code}
+      </Included>
+    );
+  });
 }
 
 /** Saisie du code ; `onConfirm` lève l'erreur à montrer. */
