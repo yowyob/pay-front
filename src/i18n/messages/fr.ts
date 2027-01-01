@@ -552,18 +552,6 @@ const fr = {
     returnNow: "Revenir à la plateforme",
     error: "Paiement impossible pour le moment",
     invalidCode: "Code invalide ou expiré. Demandez un nouveau code.",
-    // Souscription à des services Yowyob : personne ne vend, le portefeuille est simplement débité.
-    subscription: {
-      title: "Confirmer la souscription",
-      forOrganization: "Pour l'organisation",
-      period: { MONTHLY: "un mois", YEARLY: "un an" },
-      pay: "Souscrire",
-      walletOnly: "Une souscription se paie avec votre portefeuille Yowyob.",
-      signIn: "Se connecter pour souscrire",
-      paidTitle: "Souscription validée",
-      paidBody: (organization: string) =>
-        `Le montant a été débité du portefeuille et les services sont actifs pour ${organization}.`,
-    },
     // Règlement par mobile money : l'acheteur n'a PAS de compte Yowyob, donc ni portefeuille, ni
     // code de validation. Il paie depuis son téléphone, chez le prestataire.
     mobileMoney: {
@@ -644,6 +632,9 @@ const fr = {
     later: (date: string, amount: string) =>
       `Ce changement prend effet le ${date}, à la fin de ce qui est déjà payé. ${amount} seront débités à ce moment-là.`,
     automatic: "Renouveler automatiquement",
+    laterFree: (date: string) => `Ce changement prend effet le ${date}, à la fin de ce qui est déjà payé.`,
+    automaticHintFree:
+      "Ce plan est gratuit : il continue sans débit, et sans que vous ayez à revenir. S'il devient payant, rien n'est débité sans votre accord.",
     automaticHint:
       "Le portefeuille sera débité à chaque échéance. Vous êtes prévenu 7 jours et 1 jour avant, et vous pouvez arrêter quand vous voulez.",
     missing: (amount: string) => `Il manque ${amount} sur le portefeuille de l'organisation.`,
@@ -665,6 +656,7 @@ const fr = {
       next: (name: string) => `Ensuite : ${name}.`,
     },
     stopAutomatic: "Arrêter le renouvellement automatique",
+    automaticCodeFree: "Un code vous a été envoyé. Ce plan est gratuit : il se renouvelle sans débit.",
     automaticCode: (amount: string) =>
       `Un code vous a été envoyé. En le saisissant, vous autorisez un débit de ${amount} à chaque échéance, sans nouveau code.`,
     cancel: "Annuler le plan",

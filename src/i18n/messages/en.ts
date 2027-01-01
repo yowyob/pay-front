@@ -554,18 +554,6 @@ const en: Messages = {
     returnNow: "Return to the platform",
     error: "Payment unavailable right now",
     invalidCode: "Invalid or expired code. Request a new one.",
-    // Subscription to Yowyob services: nobody sells, the wallet is simply debited.
-    subscription: {
-      title: "Confirm the subscription",
-      forOrganization: "For the organization",
-      period: { MONTHLY: "one month", YEARLY: "one year" },
-      pay: "Subscribe",
-      walletOnly: "A subscription is paid with your Yowyob wallet.",
-      signIn: "Sign in to subscribe",
-      paidTitle: "Subscription confirmed",
-      paidBody: (organization: string) =>
-        `The amount was debited from the wallet and the services are active for ${organization}.`,
-    },
     // Mobile money settlement: the buyer has NO Yowyob account, hence no wallet and no validation
     // code. They pay from their own phone, at the provider.
     mobileMoney: {
@@ -644,6 +632,9 @@ const en: Messages = {
     later: (date: string, amount: string) =>
       `This change takes effect on ${date}, when what is already paid ends. ${amount} will be debited then.`,
     automatic: "Renew automatically",
+    laterFree: (date: string) => `This change takes effect on ${date}, when what is already paid ends.`,
+    automaticHintFree:
+      "This plan is free: it continues with no charge, and you do not have to come back. If it becomes paid, nothing is charged without your agreement.",
     automaticHint:
       "The wallet will be debited at each renewal. You are told 7 days and 1 day before, and you can stop at any time.",
     missing: (amount: string) => `The organization's wallet is short by ${amount}.`,
@@ -665,6 +656,7 @@ const en: Messages = {
       next: (name: string) => `Then: ${name}.`,
     },
     stopAutomatic: "Stop automatic renewal",
+    automaticCodeFree: "A code has been sent to you. This plan is free: it renews with no charge.",
     automaticCode: (amount: string) =>
       `A code was sent to you. By entering it, you authorize a debit of ${amount} at each renewal, without a new code.`,
     cancel: "Cancel the plan",
