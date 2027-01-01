@@ -13,8 +13,6 @@ import {
 import { useLocale } from "@/i18n/locale-provider";
 import { bffPost } from "@/lib/bff-client";
 import {
-  BUNDLE_ORDER_STORAGE_KEY,
-  COMMERCIAL_PLAN_ORDER_STORAGE_KEY,
   RECHARGE_ORDER_STORAGE_KEY,
 } from "@/lib/bundle-constants";
 import { parsePaymentReturn } from "@/lib/payment-callback";
@@ -23,10 +21,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { toast } from "sonner";
 
-type CommercialPlanOrderResponse =
-  components["schemas"]["CommercialPlanOrderResponse"];
-type ServiceBundleOrderResponse =
-  components["schemas"]["ServiceBundleOrderResponse"];
 type WalletRechargeResponse =
   components["schemas"]["WalletRechargeResponse"];
 
@@ -48,17 +42,10 @@ function PaymentReturnHandler() {
   const pr = t.paymentReturn;
 
   useEffect(() => {
-    const commercialPlanOrderId = sessionStorage.getItem(
-      COMMERCIAL_PLAN_ORDER_STORAGE_KEY,
-    );
-    const bundleOrderId = sessionStorage.getItem(BUNDLE_ORDER_STORAGE_KEY);
     const rechargeOrderId = sessionStorage.getItem(RECHARGE_ORDER_STORAGE_KEY);
-    const planOrderId = commercialPlanOrderId ?? bundleOrderId;
 
     if (
       !paymentReturn &&
-      !commercialPlanOrderId &&
-      !bundleOrderId &&
       !rechargeOrderId
     ) {
       return;
@@ -73,7 +60,7 @@ function PaymentReturnHandler() {
     }
 
     function notifyPaymentReturnWithoutOrder() {
-      if (!paymentReturn || planOrderId || rechargeOrderId) {
+      if (!paymentReturn || rechargeOrderId) {
         return;
       }
 
@@ -127,74 +114,9 @@ function PaymentReturnHandler() {
         }
       }
 
-      if (!planOrderId) {
-        notifyPaymentReturnWithoutOrder();
-        if (!cancelled) {
-          clearPaymentQueryParam();
-        }
-        return;
-      }
-
-      try {
-        if (commercialPlanOrderId) {
-          const order = await bffPost<CommercialPlanOrderResponse>(
-            `/api/commercial-plans/orders/${commercialPlanOrderId}/refresh`,
-          );
-
-          if (cancelled) return;
-
-          sessionStorage.removeItem(COMMERCIAL_PLAN_ORDER_STORAGE_KEY);
-
-          if (order.status === "ACTIVE") {
-            toast.success(pr.planActivated);
-          } else if (isFailureStatus(order.status)) {
-            toast.error(
-              paymentReturn === "cancelled"
-                ? pr.planCancelled
-                : pr.planFailedOrCancelled,
-            );
-          } else if (paymentReturn === "failure" || paymentReturn === "cancelled") {
-            toast.error(
-              paymentReturn === "cancelled" ? pr.planCancelled : pr.planFailed,
-            );
-          } else {
-            toast.success(pr.processing);
-          }
-        } else {
-          const order = await bffPost<ServiceBundleOrderResponse>(
-            `/api/service-bundles/orders/${planOrderId}/refresh`,
-          );
-
-          if (cancelled) return;
-
-          sessionStorage.removeItem(BUNDLE_ORDER_STORAGE_KEY);
-
-          if (order.status === "ACTIVE") {
-            toast.success(pr.bundleActivated);
-          } else if (isFailureStatus(order.status)) {
-            toast.error(
-              paymentReturn === "cancelled"
-                ? pr.bundleCancelled
-                : pr.bundleFailedOrCancelled,
-            );
-          } else if (paymentReturn === "failure" || paymentReturn === "cancelled") {
-            toast.error(
-              paymentReturn === "cancelled" ? pr.bundleCancelled : pr.bundleFailed,
-            );
-          } else {
-            toast.success(pr.processing);
-          }
-        }
-
-        bumpRefresh();
-      } catch (error) {
-        if (!cancelled) {
-          toast.error(error instanceof Error ? error.message : pr.confirmError);
-        }
-      } finally {
-        if (!cancelled) {
-          clearPaymentQueryParam();
-        }
+      notifyPaymentReturnWithoutOrder();
+      if (!cancelled) {
+        clearPaymentQueryParam();
       }
     }
 
@@ -211,7 +133,6 @@ function PaymentReturnHandler() {
 
 function ConsoleChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { wallet, bumpRefresh } = useConsoleData();
   const { restart } = useOnboarding();
   const { t } = useLocale();
   const pageTitles: Record<string, string> = {
@@ -227,8 +148,6 @@ function ConsoleChrome({ children }: { children: ReactNode }) {
       <PaymentReturnHandler />
       <ConsoleHeader
         title={title}
-        walletName={wallet?.ownerName}
-        onCheckoutComplete={bumpRefresh}
         sidebar={<ConsoleSidebar />}
         onOpenHelp={restart}
       />

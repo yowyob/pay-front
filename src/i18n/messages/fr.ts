@@ -43,16 +43,7 @@ const fr = {
     rechargeFailed: "La recharge a échoué.",
     rechargeProcessing: "Paiement reçu. Traitement de la recharge en cours…",
     rechargeConfirmError: "Impossible de confirmer la recharge",
-    planActivated: "Paiement confirmé. Votre plan est activé.",
-    planCancelled: "Paiement du plan annulé.",
-    planFailedOrCancelled: "Le paiement du plan a échoué ou a été annulé.",
-    planFailed: "Le paiement du plan a échoué.",
-    bundleActivated: "Paiement confirmé. Vos services sont activés.",
-    bundleCancelled: "Paiement du bundle annulé.",
-    bundleFailedOrCancelled: "Le paiement du bundle a échoué ou a été annulé.",
-    bundleFailed: "Le paiement du bundle a échoué.",
     processing: "Paiement reçu. Traitement en cours…",
-    confirmError: "Impossible de confirmer le paiement",
   },
   pages: {
     overview: {
@@ -62,7 +53,7 @@ const fr = {
     transactions: {
       title: "Transactions",
       description:
-        "Historique des opérations de votre wallet : recharges, paiements, plans et bundles.",
+        "Historique des opérations de votre wallet : recharges, paiements et plans.",
     },
     plans: {
       title: "Plans disponibles",
@@ -117,13 +108,10 @@ const fr = {
     types: {
       rechargeWallet: "Recharge wallet",
       payment: (type: string) => `Paiement ${type}`,
-      plan: (code: string) => `Plan ${code}`,
-      bundleServices: "Bundle services",
     },
     details: {
       rechargeCredited: "Rechargement crédité sur le portefeuille",
       mobileMoney: "Paiement par mobile money",
-      paidFromWallet: "Payé par le portefeuille",
       sentTo: (name: string) => `Envoyé à ${name}`,
       receivedFrom: (name: string) => `Reçu de ${name}`,
       reference: (code: string) => `Réf. ${code}`,
@@ -158,7 +146,7 @@ const fr = {
     },
     historyTitle: (wallet: string) => `Historique - ${wallet}`,
     summary: (shown: number, total: number) =>
-      `${shown} opération(s) affichée(s) sur ${total} - wallet, recharges, paiements, plans et bundles.`,
+      `${shown} opération(s) affichée(s) sur ${total} - wallet, recharges, paiements et plans.`,
     searchPlaceholder: "Rechercher...",
     emptyAll: "Aucune opération pour le moment.",
     emptyFiltered: "Aucune opération ne correspond à ces filtres.",
@@ -173,130 +161,10 @@ const fr = {
     },
   },
   plans: {
-    loadError: "Impossible de charger les plans",
-    autoRenewalEnabled: "Renouvellement automatique activé",
-    autoRenewalEnableError: "Impossible d'activer le renouvellement automatique",
-    autoRenewalDisabled: "Renouvellement automatique désactivé",
-    autoRenewalDisableError: "Impossible de désactiver le renouvellement automatique",
-    invalidPlan: "Plan invalide",
-    purchaseUnavailable: "Achat de plan indisponible",
-    quoteUnavailable: "Devis indisponible pour ce plan. Réessayez dans un instant.",
-    addedToCart: (label: string) => `${label} ajouté au panier`,
-    pendingPayment: (planCode: string) =>
-      `Un paiement est déjà en cours pour le plan ${planCode}. Finalisez-le ou attendez son expiration avant d'en lancer un nouveau.`,
-    activeSubscriptionBlocked: (label: string, until: string) =>
-      `Votre abonnement ${label} est actif${until}. Le renouvellement manuel sera possible après cette date, ou activez le renouvellement automatique.`,
-    activeSubscriptionUntil: (date: string) => ` jusqu'au ${date}`,
-    defaultPlanFallback: "Plan",
-    billingPeriod: { monthly: "Mensuel", yearly: "Annuel" },
-    perMonth: "/mois",
-    perYear: "/an",
-    yearlyMonthlyEquivalent: (amount: string) =>
-      `soit ${amount}/mois en facturation annuelle`,
-    targetTypes: {
-      organization: "Organisation",
-      enterprise: "Entreprise",
-      smb: "PME",
-    },
-    services: {
-      accounting: "Comptabilité",
-      cashier: "Caisse",
-      treasury: "Trésorerie",
-      commercial: "Commercial",
-      product: "Produits",
-      inventory: "Stock",
-      hr: "Ressources humaines",
-      payroll: "Paie",
-      crm: "CRM",
-      reporting: "Reporting",
-    },
-    packs: {
-      starter: "Pack démarrage",
-      growth: "Pack croissance",
-      enterprise: "Pack entreprise",
-    },
-    addOnPackSuffix: "(pack)",
     section: {
       title: "Choisissez le meilleur plan pour vous",
-      description:
-        "Vous pouvez changer de plan à tout moment. Les tarifs sont recalculés côté serveur avant chaque paiement.",
       empty: "Aucun plan disponible pour le moment.",
-      selectCta: "Sélectionner",
     },
-    card: {
-      mostPopular: "Le plus populaire",
-      planFallback: (code: string) => `Plan ${code}`,
-      quoteOnRequest: (period: string) => `Tarif ${period} sur devis`,
-      priceNote: "Prix calculé côté serveur - sans surprise à la caisse.",
-      activeUntil: (date: string) => `Actif jusqu'au ${date}`,
-      activePlan: "Plan actif",
-      paymentInProgress: "Paiement en cours",
-      inCart: "Dans le panier",
-      calculatingPrice: "Calcul du tarif…",
-      quoteUnavailable: "Prix à venir",
-      finalizePayment:
-        "Finalisez le paiement MYCOOLPAY en cours avant d'en lancer un nouveau.",
-      addOnPrefix: "Add-on :",
-      collapse: "Réduire",
-      seeAllFeatures: "Voir toutes les fonctionnalités",
-      default: "Par défaut",
-      active: "Actif",
-    },
-    autoRenewal: {
-      loading: "Chargement du renouvellement automatique…",
-      title: "Renouvellement automatique",
-      activeDescription: (period: string) =>
-        `Activé (${period}). Le plan sera renouvelé avant expiration.`,
-      inactiveDescription: (period: string) =>
-        `Renouveler automatiquement en facturation ${period}.`,
-      disable: "Désactiver le renouvellement auto",
-      enable: "Activer le renouvellement auto",
-      footer: (planCode: string) =>
-        `Plan ${planCode} - préférence enregistrée côté Kernel.`,
-    },
-    billingToggleAriaLabel: "Période de facturation",
-    details: {
-      defaultPlan: "Plan par défaut",
-      tariff: (period: string) => `Tarif ${period}`,
-      calculatingQuote: "Calcul du devis…",
-      quoteUnavailableFor: (label: string) => `Devis indisponible pour ${label}.`,
-      serverNote: "Montant calculé côté serveur via",
-      includedPacks: "Packs inclus",
-      includedServices: "Services inclus",
-      compatibleAddOns: "Add-ons compatibles",
-    },
-  },
-  cart: {
-    addToCart: "Ajouter au panier",
-    title: "Panier",
-    itemCount: (count: number) => `${count} article(s)`,
-    calculatingQuote: " - calcul du devis…",
-    totalSuffix: (total: string, currency: string) => ` - total ${total} ${currency}`,
-    empty: "Votre panier est vide. Ajoutez des plans depuis la console.",
-    addOns: "Add-ons",
-    quoteDetails: "Détail du devis",
-    removeFromCart: "Retirer du panier",
-    payViaWallet: "Payer avec le portefeuille",
-    walletOnlyNote:
-      "Les achats sont débités du portefeuille de l'organisation. Rechargez-le au besoin avant de payer.",
-    onePlanAtATime: "Un plan à la fois : chaque achat est validé par son propre code.",
-    codeSent: "Code de validation envoyé",
-    codeLabel: "Code de validation",
-    codeHint: (amount: string, currency: string) =>
-      `Saisissez le code reçu pour débiter ${amount} ${currency} du portefeuille de l'organisation.`,
-    confirmPayment: "Confirmer le paiement",
-    cancel: "Annuler",
-    rechargeWallet: "Recharger le portefeuille",
-    invalidCode: "Code invalide ou expiré. Demandez un nouveau code.",
-    quoteError: "Impossible de calculer le devis",
-    orgNotSelected: "Organisation non sélectionnée",
-    noWallet: "Aucun wallet disponible. Créez-en un d'abord.",
-    quoteUnavailable: "Devis indisponible. Réessayez dans un instant.",
-    insufficientBalance: "Solde insuffisant. Rechargez votre wallet.",
-    unknownError: "Erreur inconnue",
-    walletPaymentSuccess: "Plan payé par le portefeuille et activé",
-    walletPaymentError: "Paiement par le portefeuille impossible",
-    invalidPlanInCart: "Plan invalide dans le panier",
   },
   agencies: {
     title: "Caisses d'agence",
@@ -501,12 +369,12 @@ const fr = {
       {
         title: "Un historique clair et filtrable",
         description:
-          "Recherchez et filtrez par statut : recharges, paiements, plans et bundles, tout est centralisé dans Transactions.",
+          "Recherchez et filtrez par statut : recharges, paiements et plans, tout est centralisé dans Transactions.",
       },
       {
         title: "Des plans adaptés à vos besoins",
         description:
-          "Comparez les plans dans l'onglet Plans, ajoutez-les au panier et payez en toute sécurité.",
+          "Comparez les plans dans l'onglet Plans et payez-les avec le portefeuille de l'organisation.",
       },
       {
         title: "Une navigation qui s'adapte à vous",
@@ -560,7 +428,7 @@ const fr = {
       },
       {
         title: "Payer simplement",
-        description: "Panier en mémoire, paiement wallet ou MYCOOLPAY.",
+        description: "Le plan est débité du portefeuille de votre organisation.",
       },
     ],
     featuresTitle: "Tout ce qu'il faut pour piloter vos paiements",
@@ -575,12 +443,12 @@ const fr = {
       {
         title: "Historique intelligent",
         description:
-          "Recherchez et filtrez toutes vos opérations : recharges, paiements, plans et bundles.",
+          "Recherchez et filtrez toutes vos opérations : recharges, paiements et plans.",
       },
       {
         title: "Plans flexibles",
         description:
-          "Comparez les plans mensuels ou annuels et changez de formule à tout moment.",
+          "Comparez les plans de chaque application et changez de formule à tout moment.",
       },
       {
         title: "Sécurité Kernel IWM",

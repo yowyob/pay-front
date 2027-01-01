@@ -1,9 +1,7 @@
 "use client";
 
-import { CartSheet } from "@/components/cart/cart-sheet";
 import { LanguageToggle } from "@/components/language/language-toggle";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -14,8 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { useLocale } from "@/i18n/locale-provider";
 import { bffPost } from "@/lib/bff-client";
-import { useCartStore } from "@/stores/cart-store";
-import { CircleHelp, LogOut, Menu, ShoppingCart, Wallet } from "lucide-react";
+import { CircleHelp, LogOut, Menu, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -23,23 +20,18 @@ import { toast } from "sonner";
 
 type ConsoleHeaderProps = {
   title?: string;
-  walletName?: string | null;
-  onCheckoutComplete?: () => void;
   sidebar?: ReactNode;
   onOpenHelp?: () => void;
 };
 
 export function ConsoleHeader({
   title = "Console",
-  walletName,
-  onCheckoutComplete,
   sidebar,
   onOpenHelp,
 }: ConsoleHeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { t } = useLocale();
-  const itemCount = useCartStore((state) => state.itemCount());
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
 
@@ -113,20 +105,6 @@ export function ConsoleHeader({
           )}
           <LanguageToggle />
           <ThemeToggle />
-          <CartSheet
-            walletName={walletName}
-            trigger={
-              <Button variant="outline" size="icon" className="yypay:relative">
-                <ShoppingCart className="yypay:h-4 yypay:w-4" />
-                {itemCount > 0 && (
-                  <Badge className="yypay:absolute yypay:-right-2 yypay:-top-2 yypay:h-5 yypay:min-w-5 yypay:px-1">
-                    {itemCount}
-                  </Badge>
-                )}
-              </Button>
-            }
-            onCheckoutComplete={onCheckoutComplete}
-          />
           <Button variant="ghost" size="icon" onClick={handleLogout} aria-label={t.header.logout}>
             <LogOut className="yypay:h-4 yypay:w-4" />
           </Button>

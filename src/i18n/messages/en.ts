@@ -45,16 +45,7 @@ const en: Messages = {
     rechargeFailed: "The top-up failed.",
     rechargeProcessing: "Payment received. Processing your top-up…",
     rechargeConfirmError: "Could not confirm the top-up",
-    planActivated: "Payment confirmed. Your plan is now active.",
-    planCancelled: "Plan payment cancelled.",
-    planFailedOrCancelled: "The plan payment failed or was cancelled.",
-    planFailed: "The plan payment failed.",
-    bundleActivated: "Payment confirmed. Your services are now active.",
-    bundleCancelled: "Bundle payment cancelled.",
-    bundleFailedOrCancelled: "The bundle payment failed or was cancelled.",
-    bundleFailed: "The bundle payment failed.",
     processing: "Payment received. Processing…",
-    confirmError: "Could not confirm the payment",
   },
   pages: {
     overview: {
@@ -64,7 +55,7 @@ const en: Messages = {
     transactions: {
       title: "Transactions",
       description:
-        "History of your wallet's operations: top-ups, payments, plans and bundles.",
+        "History of your wallet's operations: top-ups, payments and plans.",
     },
     plans: {
       title: "Available plans",
@@ -119,13 +110,10 @@ const en: Messages = {
     types: {
       rechargeWallet: "Wallet top-up",
       payment: (type: string) => `Payment ${type}`,
-      plan: (code: string) => `Plan ${code}`,
-      bundleServices: "Service bundle",
     },
     details: {
       rechargeCredited: "Top-up credited to the wallet",
       mobileMoney: "Mobile money payment",
-      paidFromWallet: "Paid from the wallet",
       sentTo: (name: string) => `Sent to ${name}`,
       receivedFrom: (name: string) => `Received from ${name}`,
       reference: (code: string) => `Ref. ${code}`,
@@ -160,7 +148,7 @@ const en: Messages = {
     },
     historyTitle: (wallet: string) => `History - ${wallet}`,
     summary: (shown: number, total: number) =>
-      `${shown} operation(s) shown out of ${total} - wallet, top-ups, payments, plans and bundles.`,
+      `${shown} operation(s) shown out of ${total} - wallet, top-ups, payments and plans.`,
     searchPlaceholder: "Search...",
     emptyAll: "No operations yet.",
     emptyFiltered: "No operations match these filters.",
@@ -175,130 +163,10 @@ const en: Messages = {
     },
   },
   plans: {
-    loadError: "Could not load the plans",
-    autoRenewalEnabled: "Auto-renewal enabled",
-    autoRenewalEnableError: "Could not enable auto-renewal",
-    autoRenewalDisabled: "Auto-renewal disabled",
-    autoRenewalDisableError: "Could not disable auto-renewal",
-    invalidPlan: "Invalid plan",
-    purchaseUnavailable: "Plan purchase unavailable",
-    quoteUnavailable: "No quote available for this plan yet. Please try again shortly.",
-    addedToCart: (label: string) => `${label} added to cart`,
-    pendingPayment: (planCode: string) =>
-      `A payment is already in progress for the ${planCode} plan. Finish it or wait for it to expire before starting a new one.`,
-    activeSubscriptionBlocked: (label: string, until: string) =>
-      `Your ${label} subscription is active${until}. Manual renewal will be available after that date, or enable auto-renewal.`,
-    activeSubscriptionUntil: (date: string) => ` until ${date}`,
-    defaultPlanFallback: "Plan",
-    billingPeriod: { monthly: "Monthly", yearly: "Yearly" },
-    perMonth: "/month",
-    perYear: "/year",
-    yearlyMonthlyEquivalent: (amount: string) =>
-      `equivalent to ${amount}/month billed yearly`,
-    targetTypes: {
-      organization: "Organization",
-      enterprise: "Enterprise",
-      smb: "SMB",
-    },
-    services: {
-      accounting: "Accounting",
-      cashier: "Cashier",
-      treasury: "Treasury",
-      commercial: "Sales",
-      product: "Products",
-      inventory: "Inventory",
-      hr: "Human Resources",
-      payroll: "Payroll",
-      crm: "CRM",
-      reporting: "Reporting",
-    },
-    packs: {
-      starter: "Starter Pack",
-      growth: "Growth Pack",
-      enterprise: "Enterprise Pack",
-    },
-    addOnPackSuffix: "(pack)",
     section: {
       title: "Choose the best plan for you",
-      description:
-        "You can change plans at any time. Prices are recalculated server-side before every payment.",
       empty: "No plans available yet.",
-      selectCta: "Select",
     },
-    card: {
-      mostPopular: "Most popular",
-      planFallback: (code: string) => `Plan ${code}`,
-      quoteOnRequest: (period: string) => `${period} price on quote`,
-      priceNote: "Price calculated server-side - no surprises at checkout.",
-      activeUntil: (date: string) => `Active until ${date}`,
-      activePlan: "Active plan",
-      paymentInProgress: "Payment in progress",
-      inCart: "In cart",
-      calculatingPrice: "Calculating price…",
-      quoteUnavailable: "Price coming soon",
-      finalizePayment:
-        "Finish the ongoing MYCOOLPAY payment before starting a new one.",
-      addOnPrefix: "Add-on:",
-      collapse: "Collapse",
-      seeAllFeatures: "See all features",
-      default: "Default",
-      active: "Active",
-    },
-    autoRenewal: {
-      loading: "Loading auto-renewal…",
-      title: "Auto-renewal",
-      activeDescription: (period: string) =>
-        `Enabled (${period}). The plan will renew before it expires.`,
-      inactiveDescription: (period: string) =>
-        `Automatically renew with ${period} billing.`,
-      disable: "Disable auto-renewal",
-      enable: "Enable auto-renewal",
-      footer: (planCode: string) =>
-        `Plan ${planCode} - preference saved on the Kernel.`,
-    },
-    billingToggleAriaLabel: "Billing period",
-    details: {
-      defaultPlan: "Default plan",
-      tariff: (period: string) => `${period} price`,
-      calculatingQuote: "Calculating quote…",
-      quoteUnavailableFor: (label: string) => `No quote available for ${label}.`,
-      serverNote: "Amount calculated server-side via",
-      includedPacks: "Included packs",
-      includedServices: "Included services",
-      compatibleAddOns: "Compatible add-ons",
-    },
-  },
-  cart: {
-    addToCart: "Add to cart",
-    title: "Cart",
-    itemCount: (count: number) => `${count} item(s)`,
-    calculatingQuote: " - calculating quote…",
-    totalSuffix: (total: string, currency: string) => ` - total ${total} ${currency}`,
-    empty: "Your cart is empty. Add plans from the console.",
-    addOns: "Add-ons",
-    quoteDetails: "Quote details",
-    removeFromCart: "Remove from cart",
-    payViaWallet: "Pay with the wallet",
-    walletOnlyNote:
-      "Purchases are debited from the organization's wallet. Top it up first if needed.",
-    onePlanAtATime: "One plan at a time: each purchase is confirmed with its own code.",
-    codeSent: "Validation code sent",
-    codeLabel: "Validation code",
-    codeHint: (amount: string, currency: string) =>
-      `Enter the code you received to debit ${amount} ${currency} from the organization's wallet.`,
-    confirmPayment: "Confirm payment",
-    cancel: "Cancel",
-    rechargeWallet: "Top up the wallet",
-    invalidCode: "Invalid or expired code. Request a new one.",
-    quoteError: "Could not calculate the quote",
-    orgNotSelected: "No organization selected",
-    noWallet: "No wallet available. Create one first.",
-    quoteUnavailable: "Quote unavailable. Please try again shortly.",
-    insufficientBalance: "Insufficient balance. Top up your wallet.",
-    unknownError: "Unknown error",
-    walletPaymentSuccess: "Plan paid from the wallet and activated",
-    walletPaymentError: "Wallet payment failed",
-    invalidPlanInCart: "Invalid plan in cart",
   },
   agencies: {
     title: "Agency tills",
@@ -503,12 +371,12 @@ const en: Messages = {
       {
         title: "A clear, filterable history",
         description:
-          "Search and filter by status: top-ups, payments, plans and bundles, all centralized in Transactions.",
+          "Search and filter by status: top-ups, payments and plans, all centralized in Transactions.",
       },
       {
         title: "Plans that fit your needs",
         description:
-          "Compare plans in the Plans tab, add them to your cart and pay securely.",
+          "Compare plans in the Plans tab and pay for them with the organization's wallet.",
       },
       {
         title: "Navigation that adapts to you",
@@ -562,7 +430,7 @@ const en: Messages = {
       },
       {
         title: "Pay easily",
-        description: "In-memory cart, pay via wallet or MYCOOLPAY.",
+        description: "The plan is debited from your organization's wallet.",
       },
     ],
     featuresTitle: "Everything you need to run your payments",
@@ -577,12 +445,12 @@ const en: Messages = {
       {
         title: "Smart history",
         description:
-          "Search and filter every operation: top-ups, payments, plans and bundles.",
+          "Search and filter every operation: top-ups, payments and plans.",
       },
       {
         title: "Flexible plans",
         description:
-          "Compare monthly or yearly plans and switch at any time.",
+          "Compare each application's plans and switch at any time.",
       },
       {
         title: "IWM Kernel security",
