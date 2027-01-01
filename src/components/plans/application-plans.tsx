@@ -529,7 +529,7 @@ function OrderFlow({
           )}
           {due && (
             <dl className="yypay:space-y-1.5 yypay:rounded-lg yypay:bg-muted/50 yypay:p-4 yypay:text-sm yypay:text-foreground">
-              <div className={row}><dt>{t.price}</dt><dd>{money(due.price)} {order.period}</dd></div>
+              <div className={row}><dt>{t.price}</dt><dd>{due.price > 0 ? `${money(due.price)} ${order.period}` : t.free}</dd></div>
               {due.deducted > 0 && (
                 <div className={cn(row, "yypay:text-success")}><dt>{t.deducted}</dt><dd>− {money(due.deducted)}</dd></div>
               )}
@@ -542,7 +542,7 @@ function OrderFlow({
             </dl>
           )}
           {due?.dueAt && (
-            <p className="yypay:text-sm yypay:text-muted-foreground">{t.later(day(due.dueAt), money(due.price))}</p>
+            <p className="yypay:text-sm yypay:text-muted-foreground">{due.price > 0 ? t.later(day(due.dueAt), money(due.price)) : t.laterFree(day(due.dueAt))}</p>
           )}
           {due && order.action !== "change" && (
             <label className="yypay:flex yypay:cursor-pointer yypay:items-start yypay:gap-3 yypay:rounded-lg yypay:border yypay:border-border yypay:p-3 yypay:text-sm yypay:text-foreground">
@@ -554,7 +554,7 @@ function OrderFlow({
               />
               <span>
                 <span className="yypay:block yypay:font-medium">{t.automatic}</span>
-                <span className="yypay:block yypay:text-xs yypay:text-muted-foreground">{t.automaticHint}</span>
+                <span className="yypay:block yypay:text-xs yypay:text-muted-foreground">{due.price > 0 ? t.automaticHint : t.automaticHintFree}</span>
               </span>
             </label>
           )}
@@ -676,11 +676,11 @@ function CurrentPlan({
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t.automatic}</DialogTitle>
-            <DialogDescription>{t.automaticHint}</DialogDescription>
+            <DialogDescription>{price ? t.automaticHint : t.automaticHintFree}</DialogDescription>
           </DialogHeader>
           {challenge && (
             <CodeForm
-              text={t.automaticCode(money(price ?? 0))}
+              text={price ? t.automaticCode(money(price)) : t.automaticCodeFree}
               challenge={challenge}
               label={t.confirm}
               onBack={() => setChallenge(null)}
