@@ -17,8 +17,9 @@ import { NextResponse } from "next/server";
 const PUBLIC_PATHS = [
   "/",
   "/login",
-  "/tenants",
-  "/organizations",
+  // Départ et retour de YowAuth : personne n'a encore de session à ces adresses.
+  "/auth/login",
+  "/auth/callback",
   "/mobile/retour",
 ];
 
@@ -48,10 +49,11 @@ const PUBLIC_PREFIXES = ["/checkout/", "/.well-known/", "/p/"];
  * exige la connexion comme avant.
  */
 
-function redirectTo(request: NextRequest, pathname: string) {
+function redirectTo(request: NextRequest, pathname: string, query: Record<string, string> = {}) {
   const url = request.nextUrl.clone();
   url.pathname = pathname;
   url.search = "";
+  for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
   return NextResponse.redirect(url);
 }
 
@@ -70,20 +72,12 @@ export function proxy(request: NextRequest) {
     pathname.startsWith("/_next");
 
   if (isPublic) {
-    if (
-      accessToken &&
-      pathname === "/login" &&
-      !request.nextUrl.searchParams.get("step")
-    ) {
-      if (organizationId) {
-        return redirectTo(request, "/console");
-      }
-      if (tenantId) {
-        return redirectTo(request, "/organizations");
-      }
-      return redirectTo(request, "/tenants");
-    }
     return NextResponse.next();
+  }
+
+  // Anciennes pages de choix : ce choix se fait sur YowAuth, sans retaper de mot de passe.
+  if (pathname === "/tenants" || pathname === "/organizations") {
+    return redirectTo(request, "/auth/login", { choisir: "1" });
   }
 
   if (!accessToken) {
@@ -96,27 +90,13 @@ export function proxy(request: NextRequest) {
       url.searchParams.set("returnTo", `${pathname}${request.nextUrl.search}`);
       return NextResponse.redirect(url);
     }
-    return redirectTo(request, "/login");
+    return redirectTo(request, "/login", { returnTo: `${pathname}${request.nextUrl.search}` });
   }
 
-  if (!tenantId && pathname !== "/tenants") {
-    return redirectTo(request, "/tenants");
-  }
-
-  if (tenantId && pathname === "/tenants") {
-    return redirectTo(request, organizationId ? "/console" : "/organizations");
-  }
-
-  if (
-    !organizationId &&
-    pathname !== "/organizations" &&
-    pathname !== "/tenants"
-  ) {
-    return redirectTo(request, "/organizations");
-  }
-
-  if (organizationId && pathname === "/organizations") {
-    return redirectTo(request, "/console");
+  // La console travaille pour une organisation. On le dit, sans renvoyer au portail d'office : la
+  // personne a pu choisir son espace personnel, et elle tournerait en rond.
+  if (!tenantId || !organizationId) {
+    return redirectTo(request, "/login", { etat: "organisation" });
   }
 
   return NextResponse.next();

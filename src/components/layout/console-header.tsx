@@ -42,9 +42,11 @@ export function ConsoleHeader({
 
   async function handleLogout() {
     try {
-      await bffPost("/api/auth/logout", {});
+      const { portal } = await bffPost<{ portal?: string | null }>("/api/auth/logout", {});
       toast.success(t.header.logoutSuccess);
-      router.push("/");
+      // Sans passer par YowAuth, « Connexion » rouvrirait aussitôt la même session.
+      if (portal) window.location.assign(portal);
+      else router.push("/");
     } catch {
       toast.error(t.header.logoutError);
     }

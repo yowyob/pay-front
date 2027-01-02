@@ -20,10 +20,6 @@ export function SessionRefreshProvider({
   const refreshingRef = useRef(false);
 
   useEffect(() => {
-    if (pathname === "/tenants" || pathname === "/organizations") {
-      return;
-    }
-
     let cancelled = false;
 
     async function refreshSession() {

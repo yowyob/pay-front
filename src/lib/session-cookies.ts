@@ -126,25 +126,6 @@ export function clearSessionCookies(response: NextResponse) {
   return response;
 }
 
-export function clearOrganizationCookie(response: NextResponse) {
-  const names = getCookieNames();
-  response.cookies.set(names.organizationId, "", {
-    ...COOKIE_OPTIONS,
-    maxAge: 0,
-  });
-  return response;
-}
-
-export function clearTenantAndOrganizationCookies(response: NextResponse) {
-  const names = getCookieNames();
-  response.cookies.set(names.tenantId, "", { ...COOKIE_OPTIONS, maxAge: 0 });
-  response.cookies.set(names.organizationId, "", {
-    ...COOKIE_OPTIONS,
-    maxAge: 0,
-  });
-  return response;
-}
-
 export function getAccessTokenCookieName() {
   return getCookieNames().accessToken;
 }

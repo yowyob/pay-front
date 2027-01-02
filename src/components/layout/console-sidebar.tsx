@@ -8,10 +8,10 @@ import {
   LayoutDashboard,
   Wallet,
   Receipt,
-  Server,
   Store,
   Tag,
 } from "lucide-react";
+import { withBasePath } from "@/lib/base-path";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -35,19 +35,8 @@ export function ConsoleSidebar({ onNavigate, className }: ConsoleSidebarProps) {
     { href: "/console/plans", label: t.sidebar.plans, icon: Tag },
   ];
 
-  // Un compte sans organisation (wallet personnel) n'a rien a changer :
-  // l'entree renverrait vers une page vide, on la masque.
   const account = [
-    ...(sessionContext && !sessionContext.organizationId
-      ? []
-      : [
-          {
-            href: "/organizations",
-            label: t.sidebar.switchOrganization,
-            icon: Building2,
-          },
-        ]),
-    { href: "/tenants", label: t.sidebar.switchTenant, icon: Server },
+    { href: "/auth/login?choisir=1", label: t.sidebar.switchOrganization, icon: Building2 },
   ];
 
   return (
@@ -85,14 +74,14 @@ export function ConsoleSidebar({ onNavigate, className }: ConsoleSidebarProps) {
         <ul className="yypay:space-y-1">
           {account.map(({ href, label, icon: Icon }) => (
             <li key={href}>
-              <Link
-                href={href}
+              <a
+                href={withBasePath(href)}
                 onClick={onNavigate}
                 className="yypay:flex yypay:items-center yypay:gap-3 yypay:rounded-lg yypay:px-3 yypay:py-2 yypay:text-sm yypay:font-medium yypay:text-muted-foreground yypay:transition-colors yypay:hover:bg-muted yypay:hover:text-foreground"
               >
                 <Icon className="yypay:h-4 yypay:w-4 yypay:shrink-0" />
                 {label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
