@@ -1,3 +1,4 @@
+import { joinToken, splitToken } from "@/lib/token-cookies";
 import { NextResponse } from "next/server";
 
 const BASE_PATH =
@@ -65,7 +66,7 @@ function parseCookieHeader(cookieHeader: string): Record<string, string> {
 export function getSessionFromRequest(request: Request) {
   const names = getCookieNames();
   const cookies = parseCookieHeader(request.headers.get("cookie") ?? "");
-  const accessToken = cookies[names.accessToken];
+  const accessToken = joinToken(names.accessToken, (name) => cookies[name]);
   const headerAuth = request.headers.get("Authorization");
 
   return {
@@ -87,10 +88,12 @@ export function applySessionCookies(
   const names = getCookieNames();
 
   if (data.accessToken) {
-    response.cookies.set(names.accessToken, data.accessToken, {
-      ...COOKIE_OPTIONS,
-      maxAge: cookieMaxAge(data.accessExpiresInSeconds),
-    });
+    for (const part of splitToken(names.accessToken, data.accessToken)) {
+      response.cookies.set(part.name, part.value, {
+        ...COOKIE_OPTIONS,
+        maxAge: part.value ? cookieMaxAge(data.accessExpiresInSeconds) : 0,
+      });
+    }
   }
   if (data.refreshToken) {
     response.cookies.set(names.refreshToken, data.refreshToken, {
@@ -120,7 +123,8 @@ export function applySessionCookies(
 
 export function clearSessionCookies(response: NextResponse) {
   const names = getCookieNames();
-  for (const name of Object.values(names)) {
+  const tokenParts = splitToken(names.accessToken, "").map((part) => part.name);
+  for (const name of [...Object.values(names), ...tokenParts]) {
     response.cookies.set(name, "", { ...COOKIE_OPTIONS, maxAge: 0 });
   }
   return response;
