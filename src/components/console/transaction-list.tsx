@@ -190,10 +190,10 @@ export function TransactionList({ walletId, walletName }: TransactionListProps) 
   const pageStart = (currentPage - 1) * pageSize;
   const pagedActivity = filteredActivity.slice(pageStart, pageStart + pageSize);
 
-  // « org:<uuid> » est le nom technique d'un portefeuille d'organisation créé à la recharge.
+  // « org:<uuid> » et « me:<uuid> » sont les noms techniques d'un portefeuille créé sans nom.
   const readableName = walletName?.trim();
   const walletLabel =
-    readableName && !readableName.startsWith("org:") ? readableName : t.wallet.defaultName;
+    readableName && !/^(org|me):/.test(readableName) ? readableName : t.wallet.defaultName;
   const hasFiltersApplied =
     statusFilter !== "all" ||
     directionFilter !== "all" ||

@@ -78,6 +78,10 @@ const en: Messages = {
     rechargeVia: (provider: string) => `Top up via ${provider}`,
     emptyState:
       "The organization has no wallet yet. Create it to top it up, receive transfers and pay for its plans.",
+    personalEmptyState:
+      "You have no wallet yet. Create it to top it up, receive money, pay and transfer.",
+    createPersonalWallet: "Create my wallet",
+    createPersonalTitle: "My wallet",
     createWallet: "Create the organization's wallet",
     createTitle: "Organization wallet",
     createDescription:
@@ -240,6 +244,8 @@ const en: Messages = {
   },
   walletOps: {
     title: "Wallet",
+    descriptionPersonal:
+      "Top up your wallet to pay and transfer. Your balance is credited only once the payment is confirmed.",
     description:
       "Top up the organization's wallet: it pays for its plans and services. Funds are credited only once the payment is confirmed.",
     balanceOrganization: "Organization balance",
@@ -467,9 +473,6 @@ const en: Messages = {
     signUp: "Create an account",
     failed: "Sign-in did not complete. Try again.",
     unavailable: "Sign-in is not available right now. Try again later.",
-    chooseTitle: "Choose an organization",
-    chooseDescription: "The console opens for one organization. Choose the one you want to manage.",
-    chooseCta: "Choose my organization",
     backHome: "Back to home",
   },
   checkout: {
@@ -555,6 +558,8 @@ const en: Messages = {
       "This link does not carry a valid receive code. Ask the recipient for a new code.",
   },
   offers: {
+    organizationOnly: "Plans are for an organization: choose yours to continue.",
+    chooseOrganization: "Choose an organization",
     retry: "Try again",
     intro: "A subscription covers the whole organization. Its wallet pays.",
     packages: "Packages",

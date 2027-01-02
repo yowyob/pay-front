@@ -199,7 +199,7 @@ function ReceiveCodePanel({
 }
 
 export default function WalletPage() {
-  const { wallet, personalWallet, sessionContext, walletLoading, refreshWallet } =
+  const { user, wallet, personalWallet, sessionContext, walletLoading, refreshWallet } =
     useConsoleData();
   const { t, locale } = useLocale();
   const intlTag = toIntlTag(locale);
@@ -242,15 +242,19 @@ export default function WalletPage() {
 
   // Sans portefeuille d'organisation, on ne pouvait rien y transférer : seule une recharge mobile
   // money le créait. Le créer ne déplace aucun argent (création idempotente côté noyau).
-  async function createOrganizationWallet() {
-    if (!organizationId) return;
+  async function createWallet() {
     setCreating(true);
     try {
-      await bffPost("/api/payments/wallets", {
-        ownerId: organizationId,
-        ownerType: "ORGANIZATION",
-        ownerName: t.walletOps.organizationWalletName,
-      });
+      if (organizationId) {
+        await bffPost("/api/payments/wallets", {
+          ownerId: organizationId,
+          ownerType: "ORGANIZATION",
+          ownerName: t.walletOps.organizationWalletName,
+        });
+      } else {
+        // Le payeur lit ce nom avant de confirmer un transfert.
+        await bffPost("/api/wallet/mine", { ownerName: user?.username });
+      }
       await refreshWallet();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t.walletOps.createError);
@@ -299,7 +303,7 @@ export default function WalletPage() {
         <h1 className="yypay:text-2xl yypay:font-bold yypay:text-foreground yypay:sm:text-3xl">
           {t.walletOps.title}
         </h1>
-        <p className="yypay:mt-2 yypay:text-muted-foreground">{t.walletOps.description}</p>
+        <p className="yypay:mt-2 yypay:text-muted-foreground">{organizationId ? t.walletOps.description : t.walletOps.descriptionPersonal}</p>
       </div>
 
       <div className="yypay:mb-6 yypay:grid yypay:grid-cols-1 yypay:gap-6 yypay:lg:grid-cols-2">
@@ -318,13 +322,11 @@ export default function WalletPage() {
           ) : !walletLoading ? (
             <div className="yypay:mt-2 yypay:space-y-3">
               <p className="yypay:text-sm yypay:text-muted-foreground">
-                {t.walletOps.noOrganizationWallet}
+                {organizationId ? t.walletOps.noOrganizationWallet : t.wallet.personalEmptyState}
               </p>
-              {organizationId ? (
-                <Button onClick={createOrganizationWallet} disabled={creating}>
-                  {t.walletOps.createOrganizationWallet}
-                </Button>
-              ) : null}
+              <Button onClick={createWallet} disabled={creating}>
+                {organizationId ? t.walletOps.createOrganizationWallet : t.wallet.createPersonalWallet}
+              </Button>
             </div>
           ) : null}
         </Card>

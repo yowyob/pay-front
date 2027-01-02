@@ -2,7 +2,6 @@ import {
   getAccessTokenCookieName,
   getOrganizationIdCookieName,
   getRefreshTokenCookieName,
-  getTenantIdCookieName,
 } from "@/lib/session-cookies";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
@@ -60,10 +59,6 @@ function redirectTo(request: NextRequest, pathname: string, query: Record<string
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const accessToken = request.cookies.get(getAccessTokenCookieName())?.value;
-  const tenantId = request.cookies.get(getTenantIdCookieName())?.value;
-  const organizationId = request.cookies.get(
-    getOrganizationIdCookieName(),
-  )?.value;
 
   const isPublic =
     PUBLIC_PATHS.includes(pathname) ||
@@ -93,10 +88,10 @@ export function proxy(request: NextRequest) {
     return redirectTo(request, "/login", { returnTo: `${pathname}${request.nextUrl.search}` });
   }
 
-  // La console travaille pour une organisation. On le dit, sans renvoyer au portail d'office : la
-  // personne a pu choisir son espace personnel, et elle tournerait en rond.
-  if (!tenantId || !organizationId) {
-    return redirectTo(request, "/login", { etat: "organisation" });
+  // Une organisation n'est pas nécessaire : chacun a son portefeuille personnel. Seules les caisses
+  // d'agence n'existent que dans une organisation.
+  if (pathname.startsWith("/console/agencies") && !request.cookies.get(getOrganizationIdCookieName())?.value) {
+    return redirectTo(request, "/console");
   }
 
   return NextResponse.next();
