@@ -122,7 +122,8 @@ const en: Messages = {
       reference: (code: string) => `Ref. ${code}`,
     },
     noWalletTitle: "History",
-    noWalletDescription: "Create a wallet to see its history.",
+    noWalletDescription: "Create your wallet to see its history.",
+    noWalletCta: "Create my wallet",
     stats: {
       total: "Total",
       success: "Successful",

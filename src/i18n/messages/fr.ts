@@ -120,7 +120,8 @@ const fr = {
       reference: (code: string) => `Réf. ${code}`,
     },
     noWalletTitle: "Historique",
-    noWalletDescription: "Créez un wallet pour voir l'historique.",
+    noWalletDescription: "Créez votre portefeuille pour voir son historique.",
+    noWalletCta: "Créer mon portefeuille",
     stats: {
       total: "Total",
       success: "Réussies",
