@@ -1,6 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
     Card,
     CardContent,
@@ -44,6 +45,7 @@ import {
     Wallet,
     type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
@@ -234,6 +236,11 @@ export function TransactionList({ walletId, walletName }: TransactionListProps) 
           <CardTitle>{t.transactionList.noWalletTitle}</CardTitle>
           <CardDescription>{t.transactionList.noWalletDescription}</CardDescription>
         </CardHeader>
+        <CardContent>
+          <Button asChild>
+            <Link href="/console/wallet">{t.transactionList.noWalletCta}</Link>
+          </Button>
+        </CardContent>
       </Card>
     );
   }
