@@ -40,7 +40,7 @@ function createRechargeIdempotencyKey(walletId: string) {
 }
 
 export function WalletCard() {
-  const { user, sessionContext, wallet, walletLoading, setWallet } =
+  const { sessionContext, wallet, walletLoading, setWallet } =
     useConsoleData();
   const { t, locale } = useLocale();
   const loading = walletLoading;
@@ -54,9 +54,7 @@ export function WalletCard() {
   async function handleCreateWallet() {
     // Avec une organisation active, c'est SON portefeuille qu'on crée : il paie ses achats.
     const organizationId = sessionContext?.organizationId;
-    const ownerId = organizationId ?? sessionContext?.actorId ?? user?.actorId;
     const trimmedName = walletName.trim();
-    if (!ownerId) return;
     if (!trimmedName) {
       toast.error(t.wallet.nameRequired);
       return;
@@ -64,11 +62,14 @@ export function WalletCard() {
 
     setCreating(true);
     try {
-      const created = await bffPost<WalletResponse>("/api/payments/wallets", {
-        ownerId,
-        ownerType: organizationId ? "ORGANIZATION" : "USER",
-        ownerName: trimmedName,
-      });
+      // Sans organisation, c'est le portefeuille personnel : le noyau déduit la personne de la session.
+      const created = organizationId
+        ? await bffPost<WalletResponse>("/api/payments/wallets", {
+            ownerId: organizationId,
+            ownerType: "ORGANIZATION",
+            ownerName: trimmedName,
+          })
+        : (await bffPost<{ wallet: WalletResponse }>("/api/wallet/mine", { ownerName: trimmedName })).wallet;
       setWallet(created);
       setCreateDialogOpen(false);
       setWalletName("");
@@ -119,12 +120,14 @@ export function WalletCard() {
     }
   }
 
-  // « org:<uuid> » est le nom technique d'un portefeuille d'organisation créé à la recharge.
+  // « org:<uuid> » et « me:<uuid> » sont les noms techniques d'un portefeuille créé sans nom.
   const ownerName = wallet?.ownerName?.trim();
   const walletLabel =
-    ownerName && !ownerName.startsWith("org:") ? ownerName : t.wallet.defaultName;
+    ownerName && !/^(org|me):/.test(ownerName) ? ownerName : t.wallet.defaultName;
   const mycoolpayLabel = formatMycoolpayLabel(wallet?.ownerName);
   const intlTag = toIntlTag(locale);
+  const personal = !sessionContext?.organizationId;
+  const createLabel = personal ? t.wallet.createPersonalWallet : t.wallet.createWallet;
 
   if (loading) {
     return <Skeleton className="yypay:h-40 yypay:w-full" />;
@@ -181,15 +184,15 @@ export function WalletCard() {
         {!wallet ? (
           <div className="yypay:space-y-6">
             <p className="yypay:text-sm yypay:text-secondary">
-              {t.wallet.emptyState}
+              {personal ? t.wallet.personalEmptyState : t.wallet.emptyState}
             </p>
             <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
               <DialogTrigger asChild>
-                <Button>{t.wallet.createWallet}</Button>
+                <Button>{createLabel}</Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>{t.wallet.createTitle}</DialogTitle>
+                  <DialogTitle>{personal ? t.wallet.createPersonalTitle : t.wallet.createTitle}</DialogTitle>
                   <DialogDescription>
                     {t.wallet.createDescription}
                   </DialogDescription>
@@ -209,7 +212,7 @@ export function WalletCard() {
                     {creating && (
                       <Loader2 className="yypay:h-4 yypay:w-4 yypay:animate-spin" />
                     )}
-                    {t.wallet.createWallet}
+                    {createLabel}
                   </Button>
                 </DialogFooter>
               </DialogContent>

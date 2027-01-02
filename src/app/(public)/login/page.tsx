@@ -13,7 +13,7 @@ export default async function LoginPage({
 }) {
   const { etat, returnTo } = await searchParams;
   const target = safeReturnTo(typeof returnTo === "string" ? returnTo : null);
-  if (etat !== "echec" && etat !== "indisponible" && etat !== "organisation") {
+  if (etat !== "echec" && etat !== "indisponible") {
     redirect(publicPage(`/auth/login?returnTo=${encodeURIComponent(target)}`));
   }
   return <LoginNotice state={etat} returnTo={target} />;

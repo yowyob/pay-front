@@ -76,6 +76,10 @@ const fr = {
     rechargeVia: (provider: string) => `Recharger via ${provider}`,
     emptyState:
       "L'organisation n'a pas encore de portefeuille. Créez-le pour le recharger, recevoir des transferts et payer ses plans.",
+    personalEmptyState:
+      "Vous n'avez pas encore de portefeuille. Créez-le pour le recharger, recevoir de l'argent, payer et transférer.",
+    createPersonalWallet: "Créer mon portefeuille",
+    createPersonalTitle: "Mon portefeuille",
     createWallet: "Créer le portefeuille de l'organisation",
     createTitle: "Portefeuille de l'organisation",
     createDescription:
@@ -238,6 +242,8 @@ const fr = {
   },
   walletOps: {
     title: "Portefeuille",
+    descriptionPersonal:
+      "Rechargez votre portefeuille pour payer et transférer. Le crédit n'est appliqué qu'après confirmation du paiement.",
     description:
       "Rechargez le portefeuille de l'organisation : il paie ses plans et ses services. Le crédit n'est appliqué qu'après confirmation du paiement.",
     balanceOrganization: "Solde de l'organisation",
@@ -465,9 +471,6 @@ const fr = {
     signUp: "Créer un compte",
     failed: "La connexion n'a pas abouti. Recommencez.",
     unavailable: "La connexion n'est pas disponible pour le moment. Réessayez plus tard.",
-    chooseTitle: "Choisissez une organisation",
-    chooseDescription: "La console s'ouvre pour une organisation. Choisissez celle que vous voulez gérer.",
-    chooseCta: "Choisir mon organisation",
     backHome: "Retour à l'accueil",
   },
   checkout: {
@@ -555,6 +558,8 @@ const fr = {
   },
   /** Plans d'application et packages : le catalogue commun à toute la plateforme. */
   offers: {
+    organizationOnly: "Les plans se souscrivent pour une organisation : choisissez la vôtre pour continuer.",
+    chooseOrganization: "Choisir une organisation",
     retry: "Réessayer",
     intro: "Une souscription vaut pour toute l'organisation. Son portefeuille paie.",
     packages: "Packages",

@@ -5,6 +5,7 @@ import { ApplicationPlans } from "@/components/plans/application-plans";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLocale } from "@/i18n/locale-provider";
+import { withBasePath } from "@/lib/base-path";
 import { bffGet } from "@/lib/bff-client";
 import { EMPTY_CATALOG, type OfferCatalog, type OfferSubscription } from "@/lib/offer-terms";
 import { useCallback, useEffect, useState } from "react";
@@ -20,7 +21,8 @@ async function loadOffers(): Promise<Offers> {
 }
 
 export default function PlansPage() {
-  const { refreshKey, refreshWallet } = useConsoleData();
+  const { refreshKey, refreshWallet, sessionContext } = useConsoleData();
+  const personal = sessionContext !== null && !sessionContext.organizationId;
   const { t } = useLocale();
   const [offers, setOffers] = useState<Offers | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -50,17 +52,26 @@ export default function PlansPage() {
           {t.pages.plans.description}
         </p>
       </div>
-      {!offers && !error && <Skeleton className="yypay:h-64 yypay:rounded-2xl" />}
-      {!offers && error && (
+      {personal && (
+        <div className="yypay:space-y-3">
+          <p className="yypay:text-sm yypay:text-muted-foreground">{t.offers.organizationOnly}</p>
+          <Button asChild>
+            {/* Lien simple, pas <Link> : cette adresse quitte le site. */}
+            <a href={withBasePath("/auth/login?choisir=1&returnTo=/console/plans")}>{t.offers.chooseOrganization}</a>
+          </Button>
+        </div>
+      )}
+      {!personal && !offers && !error && <Skeleton className="yypay:h-64 yypay:rounded-2xl" />}
+      {!personal && !offers && error && (
         <div className="yypay:space-y-3">
           <p role="alert" className="yypay:text-sm yypay:text-destructive">{error}</p>
           <Button variant="outline" onClick={() => void load()}>{t.offers.retry}</Button>
         </div>
       )}
-      {offers && offers.catalog.plans.length === 0 && (
+      {!personal && offers && offers.catalog.plans.length === 0 && (
         <p className="yypay:text-muted-foreground">{t.plans.section.empty}</p>
       )}
-      {offers && offers.catalog.plans.length > 0 && (
+      {!personal && offers && offers.catalog.plans.length > 0 && (
         <ApplicationPlans
           catalog={offers.catalog}
           subscriptions={offers.subscriptions}
