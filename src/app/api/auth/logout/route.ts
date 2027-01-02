@@ -1,3 +1,5 @@
+import { publicPage, yowAuthConfig } from "@/lib/yowauth";
+import { logoutUrl } from "@/lib/yowauth-sso";
 import { asJsonBody, readJsonBody } from "@/lib/bff-utils";
 import { createIwmAuthClient } from "@/lib/iwm-auth-client";
 import {
@@ -21,7 +23,11 @@ export async function POST(request: Request) {
     });
   }
 
-  const response = NextResponse.json({ success: true });
+  const config = yowAuthConfig();
+  const response = NextResponse.json({
+    success: true,
+    portal: config ? logoutUrl(config, publicPage("/")) : null,
+  });
   clearSessionCookies(response);
   return response;
 }

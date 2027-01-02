@@ -19,6 +19,10 @@ services:
       IWM_API_BASE_URL: "${IWM_API_BASE_URL:?IWM_API_BASE_URL requis}"
       IWM_CLIENT_ID: "${IWM_CLIENT_ID:-yy-pay}"
       IWM_API_KEY: "${IWM_API_KEY:?IWM_API_KEY requis}"
+      # Connexion par YowAuth, avec l'application ci-dessus. L'adresse de retour
+      # https://<DOMAINE>/auth/callback doit etre declaree au noyau pour cette application.
+      YOWAUTH_URL: "${YOWAUTH_URL:-https://auth.yowyob.com}"
+      YOWAUTH_REDIRECT_URI: "${YOWAUTH_REDIRECT_URI:-}"
       PAYMENT_PAYER_REFERENCE: "${PAYMENT_PAYER_REFERENCE:-+237611223344}"
       COOKIE_ACCESS_TOKEN: "yy_pay_access_token"
       COOKIE_REFRESH_TOKEN: "yy_pay_refresh_token"

@@ -1,9 +1,5 @@
-import type { components } from "@/types/schemas-auth";
 import { getIwmEnv } from "@/lib/env";
 import { getSessionFromRequest } from "@/lib/session-cookies";
-
-type DiscoverLoginContextsResponse =
-  components["schemas"]["DiscoverLoginContextsResponse"];
 
 export type IwmHeaderOptions = {
   includeAuth?: boolean;
@@ -37,15 +33,4 @@ export function buildIwmRequestHeaders(
   }
 
   return headers;
-}
-
-export function extractTenantIdFromDiscover(
-  data: DiscoverLoginContextsResponse | undefined,
-): string | undefined {
-  for (const context of data?.contexts ?? []) {
-    if (context.tenantId?.trim()) {
-      return context.tenantId.trim();
-    }
-  }
-  return undefined;
 }
